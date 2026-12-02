@@ -1,0 +1,11 @@
+case_id,evidence_file,annotator_1_label,annotator_1_confidence,annotator_1_chain,annotator_2_label,annotator_2_confidence,annotator_2_chain,adjudicated_label,notes
+S758_P600_20240420,S758_P600_20240420.txt,,,,,,,,
+S91_P500_20240418,S91_P500_20240418.txt,,,,,,,,
+S482_P99_20240506,S482_P99_20240506.txt,,,,,,,,
+S267_P531_20240423,S267_P531_20240423.txt,,,,,,,,
+S24_P70_20240425,S24_P70_20240425.txt,,,,,,,,
+S426_P775_20240517,S426_P775_20240517.txt,,,,,,,,
+S131_P54_20240407,S131_P54_20240407.txt,,,,,,,,
+S653_P102_20240419,S653_P102_20240419.txt,,,,,,,,
+S671_P670_20240517,S671_P670_20240517.txt,,,,,,,,
+S234_P4_20240511,S234_P4_20240511.txt,,,,,,,,

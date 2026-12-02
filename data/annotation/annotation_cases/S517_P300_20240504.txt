@@ -1,0 +1,46 @@
+STORE RECORD
+  store         517
+  product       300
+  city          0
+  date          2024-05-04 (Saturday)
+  trading hours 06:00 to 21:00
+
+HOUR BY HOUR
+  hour | sold  | in stock
+  -----+-------+---------
+     6 |  0.40 | yes
+     7 |  0.70 | yes
+     8 |  1.00 | yes
+     9 |  1.20 | yes
+    10 |  1.10 | yes
+    11 |  0.20 | yes
+    12 |  0.00 | no
+    13 |  0.00 | no
+    14 |  0.00 | no
+    15 |  0.00 | no
+    16 |  0.00 | no
+    17 |  0.00 | no
+    18 |  0.00 | no
+    19 |  0.00 | no
+    20 |  0.10 | no
+    21 |  0.00 | no
+
+DAY TOTALS
+  units sold              4.70
+  hours with no stock     10 of 16
+
+CONDITIONS THAT DAY
+  discount multiplier     1.000   (1.000 = no discount)
+  promotion running       no
+  public holiday          yes
+  rainfall                2.74
+  temperature             21.8
+  humidity                70.0
+  wind                    1.55
+
+THIS STORE-PRODUCT NORMALLY
+  typical hourly sales    0.432
+  typical worst day       9.1 hours without stock
+
+THE DAY BEFORE
+  hours without stock     5
