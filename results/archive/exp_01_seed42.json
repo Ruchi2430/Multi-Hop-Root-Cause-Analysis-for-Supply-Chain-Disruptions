@@ -1,0 +1,110 @@
+{
+  "meta": {
+    "exp_id": "exp_01",
+    "seed": 42,
+    "git_commit": "nogit",
+    "config_hash": "acdee4a7772f",
+    "model_version": "openai/gpt-oss-20b",
+    "prompt_version": "v1.0",
+    "run_started": "2026-09-25T11:39:56.094598+00:00"
+  },
+  "n_cases": 100,
+  "metrics": {
+    "task_a": {
+      "n": 100,
+      "acc@1": 0.56,
+      "acc@3": 0.91,
+      "macro_f1": 0.5424151649538647,
+      "per_class": {
+        "REPLENISHMENT_FAILURE": {
+          "n": 20,
+          "precision": 0.8333333333333334,
+          "recall": 1.0,
+          "f1": 0.9090909090909091
+        },
+        "LATE_REPLENISHMENT": {
+          "n": 13,
+          "precision": 0.8888888888888888,
+          "recall": 0.6153846153846154,
+          "f1": 0.7272727272727274
+        },
+        "DEMAND_SURGE_WEATHER": {
+          "n": 22,
+          "precision": 1.0,
+          "recall": 0.13636363636363635,
+          "f1": 0.24000000000000002
+        },
+        "DEMAND_SURGE_PROMO": {
+          "n": 15,
+          "precision": 0.4090909090909091,
+          "recall": 0.6,
+          "f1": 0.4864864864864865
+        },
+        "DEMAND_SURGE_UNEXPLAINED": {
+          "n": 18,
+          "precision": 0.5,
+          "recall": 0.4444444444444444,
+          "f1": 0.47058823529411764
+        },
+        "CHRONIC_UNDERSTOCK": {
+          "n": 12,
+          "precision": 0.3076923076923077,
+          "recall": 0.6666666666666666,
+          "f1": 0.42105263157894735
+        }
+      }
+    },
+    "task_b": {
+      "n": 64,
+      "path_precision": 0.6966145833333333,
+      "path_recall": 0.6145833333333333,
+      "path_f1": 0.6406994047619048,
+      "path_f2": 0.6228638335957415,
+      "exact_match": 0.109375,
+      "directional_accuracy": 0.71875,
+      "hop_completeness": 0.5921875000000001
+    },
+    "faithfulness": {
+      "grounding_rate": 0.9969418960244648,
+      "n_invented_nodes": 1,
+      "cases_fully_grounded": 0.99
+    },
+    "abstention": {
+      "abstention_rate": 0.01,
+      "n_abstained": 1
+    },
+    "calibration": {
+      "ece": 0.2855000000000001,
+      "n": 100
+    },
+    "floors": {
+      "A": {
+        "gold": 21.5,
+        "natural": 26.64
+      },
+      "B": {
+        "gold": 28.0,
+        "natural": 46.28
+      }
+    },
+    "efficiency": {
+      "mean_latency_s": 19.07298708200455,
+      "total_tokens": 252664,
+      "n_errors": 0
+    },
+    "depth_bands": {
+      "1-2": {
+        "n": 36,
+        "acc@1": 0.7777777777777778
+      },
+      "3-3": {
+        "n": 18,
+        "acc@1": 0.4444444444444444
+      },
+      "4-6": {
+        "n": 46,
+        "acc@1": 0.43478260869565216
+      }
+    }
+  }
+}
