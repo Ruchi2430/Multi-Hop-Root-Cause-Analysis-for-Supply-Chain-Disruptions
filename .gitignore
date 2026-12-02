@@ -1,0 +1,27 @@
+.venv/
+__pycache__/
+*.pyc
+.env
+.pytest_cache/
+.deepeval/
+.ipynb_checkpoints/
+
+# Data - large, regenerable, or licensed
+data/raw/*
+data/interim/*
+!**/.gitkeep
+datasets/*.parquet
+datasets/*.csv
+datasets/*.xlsx
+
+# Embedding cache for the EXP-02 retrieval pool: ~30 MB, derived, and keyed by
+# a hash of the pool signatures, so it rebuilds itself whenever it would be
+# stale. Never worth versioning.
+data/processed/embed_cache_*.npy
+
+# Results are regenerable; keep metrics and tables, drop raw
+results/raw/*
+logs/*
+
+# Keep these
+!data/processed/gold_200*.json

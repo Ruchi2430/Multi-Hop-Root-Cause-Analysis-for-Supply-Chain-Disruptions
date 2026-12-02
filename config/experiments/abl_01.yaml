@@ -1,0 +1,18 @@
+experiment_id: ABL-01
+name: max_hops = 1  [DECISIVE]
+
+test_set: data/processed/gold_200.parquet
+max_hops: 1
+beam_width: 20
+min_edge_weight: 0.1
+fanout_cap: 50
+temporal_filter: True
+ontology_filter: True
+uniform_weights: False
+abstention: True
+near_tie_gap: 0.1
+fit_mode: main
+seeds: [42, 43, 44]
+method: proposed
+use_graph: True
+use_llm: True

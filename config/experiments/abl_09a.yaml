@@ -1,0 +1,18 @@
+experiment_id: ABL-09a
+name: beam = 5
+
+test_set: data/processed/gold_200.parquet
+max_hops: 5
+beam_width: 5
+min_edge_weight: 0.1
+fanout_cap: 50
+temporal_filter: True
+ontology_filter: True
+uniform_weights: False
+abstention: True
+near_tie_gap: 0.1
+fit_mode: main
+seeds: [42]
+method: proposed
+use_graph: True
+use_llm: True
