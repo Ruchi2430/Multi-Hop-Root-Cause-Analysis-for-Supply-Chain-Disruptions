@@ -1,0 +1,19 @@
+\begin{table}[htbp]
+\centering
+\caption{Seed variance and agreement for conditions run at three seeds. Deterministic conditions are omitted: their variance is zero by construction.}
+\label{tab:t6}
+\begin{tabular}{lrrrrrr}
+\hline
+Condition & acc@1 mean & sd & Range & Unanimous & Unanimous \% & Majority vote \\
+\hline
+EXP-01 Unstructured LLM & 57.67\% & 2.08 & 4 & 62/100 & 62.0\% & 59.00\% \\
+EXP-02 Similarity retrieval & 75.67\% & 0.58 & 1 & 74/100 & 74.0\% & 76.00\% \\
+EXP-06 Proposed framework & 79.00\% & 2.00 & 4 & 77/93 & 82.8\% & 84.95\% \\
+ABL-01 max_hops = 1 & 38.67\% & 1.53 & 3 & 56/74 & 75.7\% & 51.35\% \\
+ABL-02 max_hops = 2 & 72.33\% & 2.31 & 4 & 71/93 & 76.3\% & 78.49\% \\
+ABL-03 max_hops = 3 & 76.67\% & 3.21 & 6 & 73/92 & 79.3\% & 83.70\% \\
+ABL-06 Uniform edge weights & 79.00\% & 1.00 & 2 & 75/93 & 80.7\% & 87.10\% \\
+ABL-07 Abstention disabled & 82.67\% & 3.06 & 6 & 78/99 & 78.8\% & 83.84\% \\
+\hline
+\end{tabular}
+\end{table}

@@ -1,0 +1,18 @@
+\begin{table}[htbp]
+\centering
+\caption{All conditions on Task A and Task B. Generative conditions are three-seed means with standard deviation; the rest are deterministic.}
+\label{tab:t1}
+\begin{tabular}{lrrrrrrr}
+\hline
+Condition & acc@1 & acc@3 & Macro F1 & Path F1 & Exact & Directional & Hop compl. \\
+\hline
+EXP-00 Majority class & 20.00\% & 47.00\% & 0.056 & 0.321 & 0.00\% & 0.000 & 0.056 \\
+EXP-01 Unstructured LLM & 57.67\% $\pm$ 2.08 & 88.67\% $\pm$ 2.52 & 0.556 & 0.632 & 7.29\% & 0.708 & 0.574 \\
+EXP-02 Similarity retrieval & 75.67\% $\pm$ 0.58 & 97.33\% $\pm$ 1.53 & 0.754 & 0.770 & 52.08\% & 0.698 & 0.727 \\
+EXP-03 Statistical lift & 91.00\% & 100.00\% & 0.906 & 0.640 & 0.00\% & 0.875 & 0.050 \\
+EXP-04 Rule recovery (diagnostic) & 100.00\% & 100.00\% & 1.000 & 0.673 & 0.00\% & 0.969 & 0.050 \\
+EXP-05 Graph traversal only & 65.00\% & 91.00\% & 0.662 & 0.748 & 17.19\% & 0.953 & 0.744 \\
+EXP-06 Proposed framework & 79.00\% $\pm$ 2.00 & 93.00\% & 0.793 & 0.819 & 40.10\% & 0.901 & 0.726 \\
+\hline
+\end{tabular}
+\end{table}

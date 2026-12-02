@@ -1,0 +1,277 @@
+[
+  {
+    "exp": "exp_01",
+    "seed": 42,
+    "n": 100,
+    "n_errors": 40,
+    "modes": {
+      "UNREACHABLE": 0,
+      "ABSTAINED": 0,
+      "RESIDUAL_MISS": 7,
+      "ABSORBING": 6,
+      "CONFUSION": 27
+    },
+    "mode_share": {
+      "UNREACHABLE": 0.0,
+      "ABSTAINED": 0.0,
+      "RESIDUAL_MISS": 0.175,
+      "ABSORBING": 0.15,
+      "CONFUSION": 0.675
+    },
+    "confusions": [
+      {
+        "true": "DEMAND_SURGE_WEATHER",
+        "pred": "DEMAND_SURGE_PROMO",
+        "n": 11
+      },
+      {
+        "true": "DEMAND_SURGE_UNEXPLAINED",
+        "pred": "CHRONIC_UNDERSTOCK",
+        "n": 5
+      },
+      {
+        "true": "DEMAND_SURGE_WEATHER",
+        "pred": "DEMAND_SURGE_UNEXPLAINED",
+        "n": 4
+      },
+      {
+        "true": "DEMAND_SURGE_WEATHER",
+        "pred": "REPLENISHMENT_FAILURE",
+        "n": 3
+      },
+      {
+        "true": "DEMAND_SURGE_WEATHER",
+        "pred": "CHRONIC_UNDERSTOCK",
+        "n": 3
+      },
+      {
+        "true": "DEMAND_SURGE_PROMO",
+        "pred": "DEMAND_SURGE_UNEXPLAINED",
+        "n": 2
+      },
+      {
+        "true": "DEMAND_SURGE_UNEXPLAINED",
+        "pred": "REPLENISHMENT_FAILURE",
+        "n": 2
+      },
+      {
+        "true": "DEMAND_SURGE_PROMO",
+        "pred": "CHRONIC_UNDERSTOCK",
+        "n": 2
+      }
+    ]
+  },
+  {
+    "exp": "exp_02",
+    "seed": 42,
+    "n": 100,
+    "n_errors": 24,
+    "modes": {
+      "UNREACHABLE": 0,
+      "ABSTAINED": 0,
+      "RESIDUAL_MISS": 10,
+      "ABSORBING": 3,
+      "CONFUSION": 11
+    },
+    "mode_share": {
+      "UNREACHABLE": 0.0,
+      "ABSTAINED": 0.0,
+      "RESIDUAL_MISS": 0.4166666666666667,
+      "ABSORBING": 0.125,
+      "CONFUSION": 0.4583333333333333
+    },
+    "confusions": [
+      {
+        "true": "DEMAND_SURGE_UNEXPLAINED",
+        "pred": "CHRONIC_UNDERSTOCK",
+        "n": 8
+      },
+      {
+        "true": "CHRONIC_UNDERSTOCK",
+        "pred": "DEMAND_SURGE_PROMO",
+        "n": 3
+      },
+      {
+        "true": "DEMAND_SURGE_UNEXPLAINED",
+        "pred": "DEMAND_SURGE_WEATHER",
+        "n": 2
+      },
+      {
+        "true": "DEMAND_SURGE_PROMO",
+        "pred": "DEMAND_SURGE_UNEXPLAINED",
+        "n": 2
+      },
+      {
+        "true": "DEMAND_SURGE_WEATHER",
+        "pred": "CHRONIC_UNDERSTOCK",
+        "n": 2
+      },
+      {
+        "true": "DEMAND_SURGE_WEATHER",
+        "pred": "DEMAND_SURGE_UNEXPLAINED",
+        "n": 2
+      },
+      {
+        "true": "DEMAND_SURGE_WEATHER",
+        "pred": "DEMAND_SURGE_PROMO",
+        "n": 1
+      },
+      {
+        "true": "DEMAND_SURGE_PROMO",
+        "pred": "DEMAND_SURGE_WEATHER",
+        "n": 1
+      }
+    ]
+  },
+  {
+    "exp": "exp_03",
+    "seed": 42,
+    "n": 100,
+    "n_errors": 9,
+    "modes": {
+      "UNREACHABLE": 0,
+      "ABSTAINED": 0,
+      "RESIDUAL_MISS": 2,
+      "ABSORBING": 2,
+      "CONFUSION": 5
+    },
+    "mode_share": {
+      "UNREACHABLE": 0.0,
+      "ABSTAINED": 0.0,
+      "RESIDUAL_MISS": 0.2222222222222222,
+      "ABSORBING": 0.2222222222222222,
+      "CONFUSION": 0.5555555555555556
+    },
+    "confusions": [
+      {
+        "true": "DEMAND_SURGE_UNEXPLAINED",
+        "pred": "DEMAND_SURGE_WEATHER",
+        "n": 2
+      },
+      {
+        "true": "DEMAND_SURGE_WEATHER",
+        "pred": "CHRONIC_UNDERSTOCK",
+        "n": 2
+      },
+      {
+        "true": "CHRONIC_UNDERSTOCK",
+        "pred": "DEMAND_SURGE_PROMO",
+        "n": 2
+      },
+      {
+        "true": "CHRONIC_UNDERSTOCK",
+        "pred": "DEMAND_SURGE_UNEXPLAINED",
+        "n": 1
+      },
+      {
+        "true": "DEMAND_SURGE_PROMO",
+        "pred": "DEMAND_SURGE_WEATHER",
+        "n": 1
+      },
+      {
+        "true": "DEMAND_SURGE_WEATHER",
+        "pred": "DEMAND_SURGE_PROMO",
+        "n": 1
+      }
+    ]
+  },
+  {
+    "exp": "exp_05",
+    "seed": 42,
+    "n": 100,
+    "n_errors": 35,
+    "modes": {
+      "UNREACHABLE": 7,
+      "ABSTAINED": 0,
+      "RESIDUAL_MISS": 9,
+      "ABSORBING": 0,
+      "CONFUSION": 19
+    },
+    "mode_share": {
+      "UNREACHABLE": 0.2,
+      "ABSTAINED": 0.0,
+      "RESIDUAL_MISS": 0.2571428571428571,
+      "ABSORBING": 0.0,
+      "CONFUSION": 0.5428571428571428
+    },
+    "confusions": [
+      {
+        "true": "DEMAND_SURGE_WEATHER",
+        "pred": "DEMAND_SURGE_PROMO",
+        "n": 18
+      },
+      {
+        "true": "DEMAND_SURGE_UNEXPLAINED",
+        "pred": "DEMAND_SURGE_PROMO",
+        "n": 8
+      },
+      {
+        "true": "CHRONIC_UNDERSTOCK",
+        "pred": null,
+        "n": 7
+      },
+      {
+        "true": "CHRONIC_UNDERSTOCK",
+        "pred": "DEMAND_SURGE_PROMO",
+        "n": 1
+      },
+      {
+        "true": "DEMAND_SURGE_UNEXPLAINED",
+        "pred": "CHRONIC_UNDERSTOCK",
+        "n": 1
+      }
+    ]
+  },
+  {
+    "exp": "exp_06",
+    "seed": 42,
+    "n": 100,
+    "n_errors": 19,
+    "modes": {
+      "UNREACHABLE": 7,
+      "ABSTAINED": 0,
+      "RESIDUAL_MISS": 7,
+      "ABSORBING": 1,
+      "CONFUSION": 4
+    },
+    "mode_share": {
+      "UNREACHABLE": 0.3684210526315789,
+      "ABSTAINED": 0.0,
+      "RESIDUAL_MISS": 0.3684210526315789,
+      "ABSORBING": 0.05263157894736842,
+      "CONFUSION": 0.21052631578947367
+    },
+    "confusions": [
+      {
+        "true": "CHRONIC_UNDERSTOCK",
+        "pred": null,
+        "n": 7
+      },
+      {
+        "true": "DEMAND_SURGE_UNEXPLAINED",
+        "pred": "DEMAND_SURGE_WEATHER",
+        "n": 5
+      },
+      {
+        "true": "DEMAND_SURGE_WEATHER",
+        "pred": "DEMAND_SURGE_PROMO",
+        "n": 3
+      },
+      {
+        "true": "DEMAND_SURGE_UNEXPLAINED",
+        "pred": "CHRONIC_UNDERSTOCK",
+        "n": 2
+      },
+      {
+        "true": "DEMAND_SURGE_WEATHER",
+        "pred": "CHRONIC_UNDERSTOCK",
+        "n": 1
+      },
+      {
+        "true": "CHRONIC_UNDERSTOCK",
+        "pred": "DEMAND_SURGE_PROMO",
+        "n": 1
+      }
+    ]
+  }
+]

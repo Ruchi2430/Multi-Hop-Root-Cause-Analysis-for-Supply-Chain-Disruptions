@@ -1,0 +1,16 @@
+\begin{table}[htbp]
+\centering
+\caption{Ablation results, three-seed means, against the EXP-06 baseline.}
+\label{tab:t5}
+\begin{tabular}{lrrrrrr}
+\hline
+Ablation & acc@1 & Delta vs EXP-06 & Path F1 & Exact & Hop compl. & ECE \\
+\hline
+ABL-01 max_hops = 1 & 38.67\% $\pm$ 1.53 & -40.33 & 0.575 & 0.00\% & 0.260 & 0.324 \\
+ABL-02 max_hops = 2 & 72.33\% $\pm$ 2.31 & -6.67 & 0.781 & 19.27\% & 0.659 & 0.104 \\
+ABL-03 max_hops = 3 & 76.67\% $\pm$ 3.21 & -2.33 & 0.816 & 42.19\% & 0.712 & 0.050 \\
+ABL-06 Uniform edge weights & 79.00\% $\pm$ 1.00 & +0.00 & 0.810 & 39.58\% & 0.698 & 0.068 \\
+ABL-07 Abstention disabled & 82.67\% $\pm$ 3.06 & +3.67 & 0.822 & 42.71\% & 0.721 & 0.059 \\
+\hline
+\end{tabular}
+\end{table}

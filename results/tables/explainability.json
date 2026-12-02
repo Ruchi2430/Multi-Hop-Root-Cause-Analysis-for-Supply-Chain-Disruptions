@@ -1,0 +1,10 @@
+{
+  "exp": "exp_06",
+  "seed": 42,
+  "n_cases": 44,
+  "n_steps": 100,
+  "outcomes": {
+    "CRITICAL": 85,
+    "REROUTED": 15
+  }
+}
