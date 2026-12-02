@@ -1,0 +1,45 @@
+# The declared domain prior. Published and auditable.
+# An edge type absent from allowed_edges cannot exist in the graph.
+
+node_types:
+  context: [PrecipitationAnomaly, PromoEvent, HolidayEvent]
+  state:   [ChronicUnderstock, UnderstatedForecast]
+  event:   [DemandRateSurge, EarlyDepletion, ExtendedStockout,
+            CensoredDemand, ReplenishmentFailure, LateReplenishment,
+            OpenStockout]
+  entity:  [Store, Product, City, CategoryL1, CategoryL2, CategoryL3]
+
+allowed_edges:
+  - {from: PrecipitationAnomaly, to: DemandRateSurge,      lag: 0}
+  - {from: PromoEvent,           to: DemandRateSurge,      lag: 0}
+  - {from: HolidayEvent,         to: DemandRateSurge,      lag: 0}
+  - {from: DemandRateSurge,      to: EarlyDepletion,       lag: 0}
+  # A surge can empty a shelf at any hour, not only early. Requiring
+  # EarlyDepletion as the sole route left 32.5% of surge-driven stockouts in
+  # the corpus with no path to the terminal. Verified on the corpus, not the
+  # evaluation set. See DECISION_LOG D-014.
+  - {from: DemandRateSurge,      to: ExtendedStockout,     lag: 0}
+  - {from: EarlyDepletion,       to: ExtendedStockout,     lag: 0}
+  - {from: ExtendedStockout,     to: CensoredDemand,       lag: 0}
+  - {from: CensoredDemand,       to: UnderstatedForecast,  lag: 1}
+  - {from: UnderstatedForecast,  to: ReplenishmentFailure, lag: 0}
+  - {from: ReplenishmentFailure, to: OpenStockout,         lag: 0}
+  - {from: LateReplenishment,    to: OpenStockout,         lag: 0}
+  - {from: OpenStockout,         to: ExtendedStockout,     lag: 0}
+  - {from: ChronicUnderstock,    to: ExtendedStockout,     lag: 0}
+
+forbidden_edges:        # asserted explicitly, not merely absent
+  - {from: ExtendedStockout, to: PrecipitationAnomaly}
+  - {from: ExtendedStockout, to: PromoEvent}
+  - {from: EarlyDepletion,   to: DemandRateSurge}
+  - {from: OpenStockout,     to: ReplenishmentFailure}
+
+root_candidates:        # valid chain terminals
+  # DemandRateSurge is a root in its own right. When no upstream driver is
+  # identified -- no rainfall anomaly, no promotion, no holiday -- the surge
+  # itself is the furthest back the evidence reaches. That is precisely what
+  # DEMAND_SURGE_UNEXPLAINED denotes. Omitting it left every such case with
+  # no valid chain terminal and therefore no retrievable path.
+  [PrecipitationAnomaly, PromoEvent, HolidayEvent,
+   ChronicUnderstock, ReplenishmentFailure, LateReplenishment,
+   UnderstatedForecast, DemandRateSurge]

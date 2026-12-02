@@ -1,0 +1,50 @@
+# Pinned for reproducibility. Recorded in every result row.
+provider: groq
+model: openai/gpt-oss-20b
+temperature: 0.0
+max_tokens: 3000              # gpt-oss emits reasoning tokens;
+                              # observed ~1150 on a simple case, so
+                              # 1500 risks truncating the JSON
+json_mode: true              # structured output; auto-disabled if unsupported
+seeds: [42, 43, 44]
+
+# MEASURED on the free tier actually used, not the published developer-plan
+# figures. Both ceilings were read off 429 bodies during the seed-44 runs:
+#   "on tokens per minute (TPM): Limit 8000"
+#   "on tokens per day (TPD): Limit 200000"
+# At ~3,000 tokens per call that is under 3 calls/minute per key, which is why
+# runs are sharded across many keys rather than parallelised on one.
+rate_limits:
+  tokens_per_minute: 8000
+  tokens_per_day: 200000
+  requests_per_minute: 1000
+
+pricing_per_1m_tokens:       # for cost reporting only
+  input: 0.075
+  output: 0.30
+
+retry:
+  attempts: 4                 # for genuine errors
+  backoff_base_s: 2
+  retryable_status: [429, 500, 502, 503, 529]
+  # A per-minute throttle is not an error: the 429 body states the exact wait
+  # ("try again in 20.115s"), so it is honoured verbatim and gets its own
+  # budget. Backing off from 2 s instead retried before the window reopened
+  # and spent all four attempts, recording recoverable cases as failures.
+  rate_limit_retries: 8
+  max_rate_wait_s: 90
+
+embedding:                   # EXP-02 baseline; runs locally, no API cost
+  model: sentence-transformers/all-MiniLM-L6-v2
+  dim: 384
+  top_k: 5
+
+# ABL-08 tests whether a LARGER model improves on the primary, since the
+# primary here is the smaller of the two available. Same family, same API,
+# same prompt, so the comparison isolates capability.
+capability_ablation:
+  provider: groq
+  model: openai/gpt-oss-120b
+  pricing_per_1m_tokens:
+    input: 0.15
+    output: 0.60

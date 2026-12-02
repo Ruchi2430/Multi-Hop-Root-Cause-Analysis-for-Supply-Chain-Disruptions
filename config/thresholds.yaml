@@ -1,0 +1,188 @@
+# =====================================================================
+# PRE-REGISTERED THRESHOLDS  --  FROZEN 25 September 2026
+# =====================================================================
+#
+# These values were selected by sensitivity analysis over the full
+# 4,500,000-row dataset BEFORE any model was executed, against decision
+# criteria declared in advance (see `selection` below).
+#
+# DO NOT MODIFY after experiments begin. Adjusting a threshold once
+# model results are visible invalidates every downstream measurement.
+#
+# Any change requires a new version of this file, a new experiment ID,
+# and disclosure in the thesis.
+# =====================================================================
+
+version: 1.0
+frozen_on: 2026-09-25
+frozen_by: pre-registration prior to experimentation
+
+# ---------------------------------------------------------------------
+# Symptom definition -- what counts as a disruption
+# ---------------------------------------------------------------------
+symptom:
+  # A stockout is disruption-grade only if it is anomalous for THAT
+  # store-product series. 44.3% of all rows contain some stockout;
+  # routine sell-out is normal operation in fresh grocery.
+  disruption_percentile: 0.90      # exceeds the series' own p90
+  disruption_floor_hours: 3        # absolute minimum duration
+  # Yields: 351,739 cases = 7.82% of all rows
+
+# ---------------------------------------------------------------------
+# Trading window
+# ---------------------------------------------------------------------
+window:
+  open_hour: 6
+  close_hour: 22                   # inclusive; slice 6:23
+
+# ---------------------------------------------------------------------
+# Root-cause attribution thresholds
+# ---------------------------------------------------------------------
+attribution:
+  # Demand surge: pre-onset selling RATE exceeds one standard deviation
+  # above that series' own mean. z = 1.0 is the conventional choice and
+  # was confirmed by sensitivity analysis.
+  surge_z: 1.0
+
+  # Chronic understock: stocked out on more than 30% of the previous
+  # 7 days (i.e. more than 2 of the last 7), without a rate surge.
+  chronic_freq_7d: 0.3
+  chronic_min_periods: 3
+
+  # Weather-driven: precipitation exceeds one standard deviation above
+  # that city's 90-day mean.
+  weather_z: 1.0
+
+  # Promotion active if either condition holds.
+  promo_discount_below: 1.0
+  promo_activity_flag: 1
+
+# ---------------------------------------------------------------------
+# Resulting class distribution (measured, 351,739 disruption cases)
+# ---------------------------------------------------------------------
+# REPLENISHMENT_FAILURE      82,683   23.51%   opens empty, stays empty
+# CHRONIC_UNDERSTOCK         71,308   20.27%   persistent under-allocation
+# DEMAND_SURGE_PROMO         69,613   19.79%   promotion-driven surge
+# DEMAND_SURGE_UNEXPLAINED   46,324   13.17%   surge, no known driver
+# AMBIGUOUS                  41,400   11.77%   -> abstention test set
+# DEMAND_SURGE_WEATHER       23,183    6.59%   rainfall-driven surge
+# LATE_REPLENISHMENT         17,228    4.90%   opens empty, restocked later
+#
+# Attributable cases: 310,339
+# Abstention test set:  41,400
+# MAJORITY-CLASS FLOOR (EXP-00): 26.64%  [REPLENISHMENT_FAILURE]
+# ---------------------------------------------------------------------
+
+# ---------------------------------------------------------------------
+# Feedback-loop detection (headline chain)
+# ---------------------------------------------------------------------
+feedback_loop:
+  prev_oos_hours_min: 4            # yesterday genuinely ran out
+  prev_rate_z_min: 1.5             # demand was suppressed, not merely low
+  require_consecutive_days: true
+  # Yields: 11,303 cases across 875 stores and all 18 cities
+
+# ---------------------------------------------------------------------
+# Retrieval
+# ---------------------------------------------------------------------
+retrieval:
+  max_hops: 5
+  beam_width: 20
+  min_edge_weight: 0.1
+
+# ---------------------------------------------------------------------
+# Statistical testing
+# ---------------------------------------------------------------------
+statistics:
+  alpha: 0.05
+  correction: fdr_bh               # Benjamini-Hochberg
+  granger_max_lag: 7               # 90 days supports this
+  strata: [city_id, dow, first_category_id]
+
+# ---------------------------------------------------------------------
+# Evaluation sets
+# ---------------------------------------------------------------------
+evaluation:
+  # See docs/DECISION_LOG.md D-003 and D-004.
+
+  # Task A -- root cause localisation (classification)
+  task_a:
+    corpus: 312921                 # all attributable cases
+    classes: 6
+    majority_floor_pct: 26.64      # REPLENISHMENT_FAILURE
+
+  # Task B -- causal chain reconstruction (multi-hop)
+  task_b:
+    corpus: 152513                 # cases with >= 3 hops (48.47%)
+    majority_floor_pct: 46.28      # DEMAND_SURGE_PROMO
+
+  # Gold = PRIMARY evaluation set at this scale (D-007 supersedes D-004)
+  gold:
+    size: 200
+    stratification: class_and_depth   # ensures Task B is viable
+    strata:
+      CHRONIC_UNDERSTOCK:        {n: 25, hops: 1, task: A}
+      REPLENISHMENT_FAILURE:     {n: 25, hops: 2, task: A}
+      LATE_REPLENISHMENT:        {n: 25, hops: 2, task: A}
+      DEMAND_SURGE_UNEXPLAINED:  {n: 35, hops: 3, task: AB}
+      DEMAND_SURGE_WEATHER:      {n: 35, hops: 4, task: AB}
+      DEMAND_SURGE_PROMO:        {n: 35, hops: 4, task: AB}
+      FEEDBACK_LOOP:             {n: 20, hops: 6, task: AB}
+    task_a_n: 200
+    task_b_n: 125
+    task_a_floor_pct: 21.50
+    task_b_floor_pct: 28.00
+    min_from_holdout_month: 40    # D-010: separates label noise from drift
+    detectable_effect_d: 0.28     # Task A at 80% power; Task B d~0.36
+
+  # OPTIONAL expansion -- an enhancement, not a requirement
+  silver_test:
+    enabled: false
+    size: 2000
+    stratification: natural
+    note: raises detectable effect to d~0.09; restores 26.64/46.28 floors
+
+  ambiguous_set:
+    size: 200                      # sampled from 41,400
+    purpose: abstention evaluation only
+
+  depth_bands: [[1,2], [3,3], [4,6]]   # report every metric stratified
+  near_tie_gap: 0.10                   # D-006
+  seeds: [42, 43, 44]
+
+# ---------------------------------------------------------------------
+# Leakage discipline (D-005) -- NO baseline may default to full input
+# ---------------------------------------------------------------------
+leakage:
+  require_fit_mask: true
+  main_eval:      {baselines: exclude_test_cases, graph: exclude_test_cases}
+  temporal_holdout: {baselines: days_1_60, graph: days_1_60}
+  spatial_holdout:  {baselines: per_entity_own_history, graph: cities_1_12}
+
+# ---------------------------------------------------------------------
+# Retrieval fan-out cap (D-011)
+# ---------------------------------------------------------------------
+retrieval_limits:
+  max_incoming_per_node: 50
+  report_recall_with_and_without_cap: true
+
+# ---------------------------------------------------------------------
+# Selection criteria -- declared BEFORE the sensitivity analysis was run
+# ---------------------------------------------------------------------
+selection:
+  criteria:
+    C1: AMBIGUOUS share between 10% and 25%
+    C2: no attributable class below 5%
+    C3: majority-class floor below 60%
+    C4: threshold must have a conventional statistical interpretation
+  tie_break: surge_z closest to 1.0 (one standard deviation), then lower ambiguity
+  configurations_tested: 12
+  configurations_passing: 8
+  selected: {surge_z: 1.0, chronic_freq_7d: 0.3}
+  rationale: >
+    Eight of twelve configurations satisfied all three quantitative criteria.
+    surge_z = 1.0 was preferred because one standard deviation above an
+    entity's own mean is the conventional operationalisation of "unusual",
+    requiring no post-hoc justification. chronic_freq_7d = 0.3 was selected
+    on the declared tie-break, yielding the lowest ambiguity among passing
+    configurations while retaining 41,400 cases for abstention evaluation.

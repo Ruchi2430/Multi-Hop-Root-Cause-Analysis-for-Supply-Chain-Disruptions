@@ -1,0 +1,26 @@
+raw:
+  retail:    datasets/train.parquet
+  logistics: "datasets/Topic 2 - delivery_delay.csv"
+  supplier:  "datasets/Topic 2 - supplychainKG_disruption_dataset.csv"
+
+interim:
+  events_l3: data/interim/events_L3.parquet
+  events_l2: data/interim/events_L2.parquet
+  events_l1: data/interim/events_L1.pkl
+
+processed:
+  labelled: data/processed/labelled.parquet
+  chains:   data/processed/chains.parquet
+  gold:     data/processed/gold_200.parquet
+  manifest: data/processed/gold_200_manifest.json
+
+annotation:
+  dossiers:  data/annotation/dossiers
+  responses: data/annotation/responses
+  adjudicated: data/annotation/adjudicated.csv
+
+results:
+  raw:     results/raw
+  metrics: results/metrics
+  tables:  results/tables
+  figures: results/figures
