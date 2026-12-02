@@ -1,0 +1,25 @@
+experiment_id: EXP-04
+name: Rule-recovery diagnostic (NOT a baseline)
+
+# Bins continuous features at the labelling rule's own thresholds. This
+# recovers the labelling function exactly. The resulting accuracy is a
+# tautology, retained to establish explicitly that the derived labels are a
+# deterministic function of six quantities -- a property of the benchmark
+# that must be stated for the other conditions to be read correctly.
+
+test_set: data/processed/gold_200.parquet
+method: statistical
+lift_binning: rule
+use_graph: True
+use_llm: False
+max_hops: 1
+beam_width: 20
+min_edge_weight: 0.1
+fanout_cap: 50
+temporal_filter: True
+ontology_filter: True
+uniform_weights: False
+abstention: False
+near_tie_gap: 0.1
+fit_mode: main
+seeds: [42]

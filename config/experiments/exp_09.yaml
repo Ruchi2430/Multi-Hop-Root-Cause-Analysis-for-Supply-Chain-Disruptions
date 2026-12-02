@@ -1,0 +1,36 @@
+experiment_id: EXP-09
+name: Supplier propagation  [OUT OF SCOPE - NOT RUNNABLE]
+
+# OUT OF SCOPE. Retained as a record of the registered design, not as a
+# runnable condition.
+#
+# This condition needs the supplier-network dataset, which the study REJECTED
+# during selection (scored 10 of 30 against the ten pre-declared criteria; see
+# docs/DATASET_JUSTIFICATION.md). Running it would also require its own ingest,
+# its own labelled evaluation set, its own ontology and its own graph -- a
+# second study, not a transfer of this one.
+#
+# It is deliberately left unrunnable rather than made to pass the config guard.
+# Registering `layer` and `n_cases` without implementing them would let this
+# execute against the RETAIL graph and retail gold set, ignore `layer`
+# entirely, and report retail numbers as supplier transfer. A refusal is the
+# correct behaviour.
+out_of_scope: true
+
+test_set: data/processed/gold_200.parquet
+max_hops: 5
+beam_width: 20
+min_edge_weight: 0.1
+fanout_cap: 50
+temporal_filter: True
+ontology_filter: True
+uniform_weights: False
+abstention: True
+near_tie_gap: 0.1
+fit_mode: main
+seeds: [42, 43, 44]
+method: proposed
+use_graph: True
+use_llm: True
+layer: L1
+n_cases: 100

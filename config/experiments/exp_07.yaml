@@ -1,0 +1,19 @@
+experiment_id: EXP-07
+name: Spatial hold-out
+
+test_set: data/processed/gold_200.parquet
+max_hops: 5
+beam_width: 20
+min_edge_weight: 0.1
+fanout_cap: 50
+temporal_filter: True
+ontology_filter: True
+uniform_weights: False
+abstention: True
+near_tie_gap: 0.1
+fit_mode: spatial
+seeds: [42, 43, 44]
+method: proposed
+use_graph: True
+use_llm: True
+holdout_cities: [12, 13, 14, 15, 16, 17]
