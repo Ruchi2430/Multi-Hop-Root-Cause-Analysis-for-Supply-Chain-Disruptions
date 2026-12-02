@@ -1,0 +1,112 @@
+{
+  "meta": {
+    "exp_id": "abl_07",
+    "seed": 42,
+    "config_hash": "9cf9cd75fd9f",
+    "n_errors": 0,
+    "complete": true
+  },
+  "n_cases": 100,
+  "metrics": {
+    "task_a": {
+      "n": 100,
+      "acc@1": 0.86,
+      "acc@3": 0.98,
+      "macro_f1": 0.8535840304955747,
+      "per_class": {
+        "REPLENISHMENT_FAILURE": {
+          "n": 20,
+          "precision": 0.9090909090909091,
+          "recall": 1.0,
+          "f1": 0.9523809523809523
+        },
+        "LATE_REPLENISHMENT": {
+          "n": 13,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "DEMAND_SURGE_WEATHER": {
+          "n": 22,
+          "precision": 0.7916666666666666,
+          "recall": 0.8636363636363636,
+          "f1": 0.8260869565217391
+        },
+        "DEMAND_SURGE_PROMO": {
+          "n": 15,
+          "precision": 0.75,
+          "recall": 1.0,
+          "f1": 0.8571428571428571
+        },
+        "DEMAND_SURGE_UNEXPLAINED": {
+          "n": 18,
+          "precision": 1.0,
+          "recall": 0.6111111111111112,
+          "f1": 0.7586206896551725
+        },
+        "CHRONIC_UNDERSTOCK": {
+          "n": 12,
+          "precision": 0.8,
+          "recall": 0.6666666666666666,
+          "f1": 0.7272727272727272
+        }
+      }
+    },
+    "task_b": {
+      "n": 64,
+      "path_precision": 0.8932291666666667,
+      "path_recall": 0.81640625,
+      "path_f1": 0.8449652777777776,
+      "path_f2": 0.8259257627575884,
+      "exact_match": 0.453125,
+      "directional_accuracy": 0.9375,
+      "hop_completeness": 0.7437499999999999
+    },
+    "faithfulness": {
+      "grounding_rate": 1.0,
+      "n_invented_nodes": 0,
+      "cases_fully_grounded": 1.0
+    },
+    "abstention": {
+      "abstention_rate": 0.0,
+      "n_abstained": 0
+    },
+    "calibration": {
+      "ece": 0.057599999999999985,
+      "n": 100
+    },
+    "floors": {
+      "A": {
+        "gold": 21.5,
+        "natural": 26.64
+      },
+      "B": {
+        "gold": 28.0,
+        "natural": 46.28
+      }
+    },
+    "efficiency": {
+      "mean_latency_s": 64.07975596666336,
+      "total_tokens": 286571,
+      "n_errors": 0
+    },
+    "depth_bands": {
+      "1-2": {
+        "n": 36,
+        "acc@1": 0.8888888888888888
+      },
+      "3-3": {
+        "n": 18,
+        "acc@1": 0.6111111111111112
+      },
+      "4-6": {
+        "n": 46,
+        "acc@1": 0.9347826086956522
+      }
+    },
+    "near_tie": {
+      "n": 40,
+      "acc@1": 0.85
+    }
+  }
+}

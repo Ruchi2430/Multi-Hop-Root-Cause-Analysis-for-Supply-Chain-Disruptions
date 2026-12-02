@@ -1,0 +1,555 @@
+{
+  "exp_id": "exp_02",
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "n_cases": 100,
+  "headline": {
+    "acc@1": {
+      "per_seed": {
+        "42": 76.0,
+        "43": 76.0,
+        "44": 75.0
+      },
+      "mean": 75.6667,
+      "sd": 0.5774,
+      "range": 1.0
+    },
+    "acc@3": {
+      "per_seed": {
+        "42": 99.0,
+        "43": 97.0,
+        "44": 96.0
+      },
+      "mean": 97.3333,
+      "sd": 1.5275,
+      "range": 3.0
+    },
+    "macro F1": {
+      "per_seed": {
+        "42": 0.7536013856106303,
+        "43": 0.7556704454549282,
+        "44": 0.7526681902763728
+      },
+      "mean": 0.754,
+      "sd": 0.0015,
+      "range": 0.003
+    },
+    "path F1": {
+      "per_seed": {
+        "42": 0.778125,
+        "43": 0.7712425595238095,
+        "44": 0.7595486111111112
+      },
+      "mean": 0.7696,
+      "sd": 0.0094,
+      "range": 0.0186
+    },
+    "exact match": {
+      "per_seed": {
+        "42": 51.5625,
+        "43": 53.125,
+        "44": 51.5625
+      },
+      "mean": 52.0833,
+      "sd": 0.9021,
+      "range": 1.5625
+    },
+    "directional": {
+      "per_seed": {
+        "42": 0.703125,
+        "43": 0.703125,
+        "44": 0.6875
+      },
+      "mean": 0.6979,
+      "sd": 0.009,
+      "range": 0.0156
+    },
+    "hop completeness": {
+      "per_seed": {
+        "42": 0.7328125000000001,
+        "43": 0.7250000000000001,
+        "44": 0.721875
+      },
+      "mean": 0.7266,
+      "sd": 0.0056,
+      "range": 0.0109
+    },
+    "grounding rate": {
+      "per_seed": {
+        "42": 1.0,
+        "43": 1.0,
+        "44": 1.0
+      },
+      "mean": 1.0,
+      "sd": 0.0,
+      "range": 0.0
+    },
+    "invented nodes": {
+      "per_seed": {
+        "42": 0,
+        "43": 0,
+        "44": 0
+      },
+      "mean": 0.0,
+      "sd": 0.0,
+      "range": 0
+    },
+    "ECE": {
+      "per_seed": {
+        "42": 0.11810000000000007,
+        "43": 0.10000000000000019,
+        "44": 0.13040000000000002
+      },
+      "mean": 0.1162,
+      "sd": 0.0153,
+      "range": 0.0304
+    }
+  },
+  "seed_agreement": {
+    "n_cases": 100,
+    "n_seeds": 3,
+    "unanimous": 74,
+    "unanimous_pct": 74.0,
+    "split": 26,
+    "majority_vote_acc": 76.0,
+    "split_cases_any_seed_correct": 23
+  },
+  "per_class": [
+    {
+      "class": "REPLENISHMENT_FAILURE",
+      "n": 20,
+      "precision": 0.9682539682539683,
+      "recall": 1.0,
+      "f1": 0.983739837398374,
+      "f1_sd": 0.014081713882673812
+    },
+    {
+      "class": "LATE_REPLENISHMENT",
+      "n": 13,
+      "precision": 1.0,
+      "recall": 0.9487179487179488,
+      "f1": 0.9733333333333333,
+      "f1_sd": 0.02309401076758499
+    },
+    {
+      "class": "DEMAND_SURGE_WEATHER",
+      "n": 22,
+      "precision": 0.8493292053663571,
+      "recall": 0.6818181818181818,
+      "f1": 0.755889097352512,
+      "f1_sd": 0.07981843190804225
+    },
+    {
+      "class": "DEMAND_SURGE_PROMO",
+      "n": 15,
+      "precision": 0.6531862745098039,
+      "recall": 0.7111111111111111,
+      "f1": 0.680779569892473,
+      "f1_sd": 0.03277889354370212
+    },
+    {
+      "class": "DEMAND_SURGE_UNEXPLAINED",
+      "n": 18,
+      "precision": 0.797979797979798,
+      "recall": 0.48148148148148145,
+      "f1": 0.5997810618500274,
+      "f1_sd": 0.09958936687970663
+    },
+    {
+      "class": "CHRONIC_UNDERSTOCK",
+      "n": 12,
+      "precision": 0.4108695652173913,
+      "recall": 0.75,
+      "f1": 0.530357142857143,
+      "f1_sd": 0.027836530835928415
+    }
+  ],
+  "depth_bands": [
+    {
+      "band": "1-2",
+      "n": 36,
+      "acc@1": 91.66666666666667,
+      "sd": 1.7404671430534633e-14
+    },
+    {
+      "band": "3-3",
+      "n": 18,
+      "acc@1": 48.14814814814815,
+      "sd": 6.415002990995844
+    },
+    {
+      "band": "4-6",
+      "n": 46,
+      "acc@1": 73.91304347826087,
+      "sd": 3.765327842541045
+    }
+  ],
+  "per_seed_full": {
+    "42": {
+      "task_a": {
+        "n": 100,
+        "acc@1": 0.76,
+        "acc@3": 0.99,
+        "macro_f1": 0.7536013856106303,
+        "per_class": {
+          "REPLENISHMENT_FAILURE": {
+            "n": 20,
+            "precision": 0.9523809523809523,
+            "recall": 1.0,
+            "f1": 0.975609756097561
+          },
+          "LATE_REPLENISHMENT": {
+            "n": 13,
+            "precision": 1.0,
+            "recall": 0.9230769230769231,
+            "f1": 0.9600000000000001
+          },
+          "DEMAND_SURGE_WEATHER": {
+            "n": 22,
+            "precision": 0.8421052631578947,
+            "recall": 0.7272727272727273,
+            "f1": 0.7804878048780488
+          },
+          "DEMAND_SURGE_PROMO": {
+            "n": 15,
+            "precision": 0.6875,
+            "recall": 0.7333333333333333,
+            "f1": 0.7096774193548386
+          },
+          "DEMAND_SURGE_UNEXPLAINED": {
+            "n": 18,
+            "precision": 0.6666666666666666,
+            "recall": 0.4444444444444444,
+            "f1": 0.5333333333333333
+          },
+          "CHRONIC_UNDERSTOCK": {
+            "n": 12,
+            "precision": 0.45,
+            "recall": 0.75,
+            "f1": 0.5625000000000001
+          }
+        }
+      },
+      "task_b": {
+        "n": 64,
+        "path_precision": 0.82421875,
+        "path_recall": 0.7565104166666666,
+        "path_f1": 0.778125,
+        "path_f2": 0.7631970551378446,
+        "exact_match": 0.515625,
+        "directional_accuracy": 0.703125,
+        "hop_completeness": 0.7328125000000001
+      },
+      "faithfulness": {
+        "grounding_rate": 1.0,
+        "n_invented_nodes": 0,
+        "cases_fully_grounded": 1.0
+      },
+      "abstention": {
+        "abstention_rate": 0.0,
+        "n_abstained": 0,
+        "abstention_precision": NaN,
+        "abstention_recall": NaN,
+        "n_should_abstain": 0,
+        "true_abstentions": 0,
+        "false_abstentions": 0,
+        "missed_abstentions": 0,
+        "note": "no AMBIGUOUS cases in this evaluation set, so precision is 0 by construction and recall is undefined"
+      },
+      "chain_given_label": {
+        "n": 64,
+        "n_label_correct": 43,
+        "exact_given_correct_label": 0.7674418604651163,
+        "exact_given_wrong_label": 0.0,
+        "path_f1_given_correct_label": 0.8848283499446289,
+        "n_distinct_gold_chains": 4
+      },
+      "calibration": {
+        "ece": 0.11810000000000007,
+        "ece_adaptive": 0.10650000000000003,
+        "n": 100,
+        "n_distinct_confidence": 11,
+        "n_populated_bins": 4,
+        "granularity_warning": ""
+      },
+      "floors": {
+        "A": {
+          "gold": 21.5,
+          "natural": 26.64
+        },
+        "B": {
+          "gold": 28.0,
+          "natural": 46.28
+        }
+      },
+      "efficiency": {
+        "mean_latency_s": 17.338873212337493,
+        "total_tokens": 288531,
+        "n_errors": 0
+      },
+      "depth_bands": {
+        "1-2": {
+          "n": 36,
+          "acc@1": 0.9166666666666666
+        },
+        "3-3": {
+          "n": 18,
+          "acc@1": 0.4444444444444444
+        },
+        "4-6": {
+          "n": 46,
+          "acc@1": 0.7608695652173914
+        }
+      },
+      "near_tie": {
+        "n": 100,
+        "acc@1": 0.76
+      }
+    },
+    "43": {
+      "task_a": {
+        "n": 100,
+        "acc@1": 0.76,
+        "acc@3": 0.97,
+        "macro_f1": 0.7556704454549282,
+        "per_class": {
+          "REPLENISHMENT_FAILURE": {
+            "n": 20,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "LATE_REPLENISHMENT": {
+            "n": 13,
+            "precision": 1.0,
+            "recall": 0.9230769230769231,
+            "f1": 0.9600000000000001
+          },
+          "DEMAND_SURGE_WEATHER": {
+            "n": 22,
+            "precision": 0.9411764705882353,
+            "recall": 0.7272727272727273,
+            "f1": 0.8205128205128205
+          },
+          "DEMAND_SURGE_PROMO": {
+            "n": 15,
+            "precision": 0.6470588235294118,
+            "recall": 0.7333333333333333,
+            "f1": 0.6875
+          },
+          "DEMAND_SURGE_UNEXPLAINED": {
+            "n": 18,
+            "precision": 0.7272727272727273,
+            "recall": 0.4444444444444444,
+            "f1": 0.5517241379310345
+          },
+          "CHRONIC_UNDERSTOCK": {
+            "n": 12,
+            "precision": 0.391304347826087,
+            "recall": 0.75,
+            "f1": 0.5142857142857143
+          }
+        }
+      },
+      "task_b": {
+        "n": 64,
+        "path_precision": 0.8177083333333333,
+        "path_recall": 0.7473958333333333,
+        "path_f1": 0.7712425595238095,
+        "path_f2": 0.7552132283834586,
+        "exact_match": 0.53125,
+        "directional_accuracy": 0.703125,
+        "hop_completeness": 0.7250000000000001
+      },
+      "faithfulness": {
+        "grounding_rate": 1.0,
+        "n_invented_nodes": 0,
+        "cases_fully_grounded": 1.0
+      },
+      "abstention": {
+        "abstention_rate": 0.0,
+        "n_abstained": 0,
+        "abstention_precision": NaN,
+        "abstention_recall": NaN,
+        "n_should_abstain": 0,
+        "true_abstentions": 0,
+        "false_abstentions": 0,
+        "missed_abstentions": 0,
+        "note": "no AMBIGUOUS cases in this evaluation set, so precision is 0 by construction and recall is undefined"
+      },
+      "chain_given_label": {
+        "n": 64,
+        "n_label_correct": 43,
+        "exact_given_correct_label": 0.7906976744186046,
+        "exact_given_wrong_label": 0.0,
+        "path_f1_given_correct_label": 0.8881506090808416,
+        "n_distinct_gold_chains": 4
+      },
+      "calibration": {
+        "ece": 0.10000000000000019,
+        "ece_adaptive": 0.11880000000000006,
+        "n": 100,
+        "n_distinct_confidence": 11,
+        "n_populated_bins": 4,
+        "granularity_warning": ""
+      },
+      "floors": {
+        "A": {
+          "gold": 21.5,
+          "natural": 26.64
+        },
+        "B": {
+          "gold": 28.0,
+          "natural": 46.28
+        }
+      },
+      "efficiency": {
+        "mean_latency_s": 21.90546177148819,
+        "total_tokens": 286389,
+        "n_errors": 0
+      },
+      "depth_bands": {
+        "1-2": {
+          "n": 36,
+          "acc@1": 0.9166666666666666
+        },
+        "3-3": {
+          "n": 18,
+          "acc@1": 0.4444444444444444
+        },
+        "4-6": {
+          "n": 46,
+          "acc@1": 0.7608695652173914
+        }
+      },
+      "near_tie": {
+        "n": 100,
+        "acc@1": 0.76
+      }
+    },
+    "44": {
+      "task_a": {
+        "n": 100,
+        "acc@1": 0.75,
+        "acc@3": 0.96,
+        "macro_f1": 0.7526681902763728,
+        "per_class": {
+          "REPLENISHMENT_FAILURE": {
+            "n": 20,
+            "precision": 0.9523809523809523,
+            "recall": 1.0,
+            "f1": 0.975609756097561
+          },
+          "LATE_REPLENISHMENT": {
+            "n": 13,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "DEMAND_SURGE_WEATHER": {
+            "n": 22,
+            "precision": 0.7647058823529411,
+            "recall": 0.5909090909090909,
+            "f1": 0.6666666666666667
+          },
+          "DEMAND_SURGE_PROMO": {
+            "n": 15,
+            "precision": 0.625,
+            "recall": 0.6666666666666666,
+            "f1": 0.6451612903225806
+          },
+          "DEMAND_SURGE_UNEXPLAINED": {
+            "n": 18,
+            "precision": 1.0,
+            "recall": 0.5555555555555556,
+            "f1": 0.7142857142857143
+          },
+          "CHRONIC_UNDERSTOCK": {
+            "n": 12,
+            "precision": 0.391304347826087,
+            "recall": 0.75,
+            "f1": 0.5142857142857143
+          }
+        }
+      },
+      "task_b": {
+        "n": 64,
+        "path_precision": 0.8080729166666667,
+        "path_recall": 0.7356770833333334,
+        "path_f1": 0.7595486111111112,
+        "path_f2": 0.7434387292014759,
+        "exact_match": 0.515625,
+        "directional_accuracy": 0.6875,
+        "hop_completeness": 0.721875
+      },
+      "faithfulness": {
+        "grounding_rate": 1.0,
+        "n_invented_nodes": 0,
+        "cases_fully_grounded": 1.0
+      },
+      "abstention": {
+        "abstention_rate": 0.0,
+        "n_abstained": 0,
+        "abstention_precision": NaN,
+        "abstention_recall": NaN,
+        "n_should_abstain": 0,
+        "true_abstentions": 0,
+        "false_abstentions": 0,
+        "missed_abstentions": 0,
+        "note": "no AMBIGUOUS cases in this evaluation set, so precision is 0 by construction and recall is undefined"
+      },
+      "chain_given_label": {
+        "n": 64,
+        "n_label_correct": 42,
+        "exact_given_correct_label": 0.7857142857142857,
+        "exact_given_wrong_label": 0.0,
+        "path_f1_given_correct_label": 0.8703703703703705,
+        "n_distinct_gold_chains": 4
+      },
+      "calibration": {
+        "ece": 0.13040000000000002,
+        "ece_adaptive": 0.13040000000000007,
+        "n": 100,
+        "n_distinct_confidence": 9,
+        "n_populated_bins": 4,
+        "granularity_warning": "confidence takes only 9 distinct values; 4 of 10 equal-width bins are populated. Read ECE as indicative."
+      },
+      "floors": {
+        "A": {
+          "gold": 21.5,
+          "natural": 26.64
+        },
+        "B": {
+          "gold": 28.0,
+          "natural": 46.28
+        }
+      },
+      "efficiency": {
+        "mean_latency_s": 29.339856808185576,
+        "total_tokens": 290923,
+        "n_errors": 0
+      },
+      "depth_bands": {
+        "1-2": {
+          "n": 36,
+          "acc@1": 0.9166666666666666
+        },
+        "3-3": {
+          "n": 18,
+          "acc@1": 0.5555555555555556
+        },
+        "4-6": {
+          "n": 46,
+          "acc@1": 0.6956521739130435
+        }
+      },
+      "near_tie": {
+        "n": 100,
+        "acc@1": 0.75
+      }
+    }
+  }
+}

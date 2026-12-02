@@ -1,0 +1,543 @@
+{
+  "exp_id": "exp_01",
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "n_cases": 100,
+  "headline": {
+    "acc@1": {
+      "per_seed": {
+        "42": 60.0,
+        "43": 56.99999999999999,
+        "44": 56.00000000000001
+      },
+      "mean": 57.6667,
+      "sd": 2.0817,
+      "range": 4.0
+    },
+    "acc@3": {
+      "per_seed": {
+        "42": 91.0,
+        "43": 86.0,
+        "44": 89.0
+      },
+      "mean": 88.6667,
+      "sd": 2.5166,
+      "range": 5.0
+    },
+    "macro F1": {
+      "per_seed": {
+        "42": 0.5716526214422427,
+        "43": 0.5524517733728259,
+        "44": 0.5439640098463628
+      },
+      "mean": 0.556,
+      "sd": 0.0142,
+      "range": 0.0277
+    },
+    "path F1": {
+      "per_seed": {
+        "42": 0.6451636904761904,
+        "43": 0.6327008928571428,
+        "44": 0.6192708333333333
+      },
+      "mean": 0.6324,
+      "sd": 0.0129,
+      "range": 0.0259
+    },
+    "exact match": {
+      "per_seed": {
+        "42": 6.25,
+        "43": 6.25,
+        "44": 9.375
+      },
+      "mean": 7.2917,
+      "sd": 1.8042,
+      "range": 3.125
+    },
+    "directional": {
+      "per_seed": {
+        "42": 0.71875,
+        "43": 0.765625,
+        "44": 0.640625
+      },
+      "mean": 0.7083,
+      "sd": 0.0631,
+      "range": 0.125
+    },
+    "hop completeness": {
+      "per_seed": {
+        "42": 0.6234375000000001,
+        "43": 0.5531250000000001,
+        "44": 0.5453125000000001
+      },
+      "mean": 0.574,
+      "sd": 0.043,
+      "range": 0.0781
+    },
+    "grounding rate": {
+      "per_seed": {
+        "42": 0.993993993993994,
+        "43": 0.9968454258675079,
+        "44": 1.0
+      },
+      "mean": 0.9969,
+      "sd": 0.003,
+      "range": 0.006
+    },
+    "invented nodes": {
+      "per_seed": {
+        "42": 2,
+        "43": 1,
+        "44": 0
+      },
+      "mean": 1.0,
+      "sd": 1.0,
+      "range": 2
+    },
+    "ECE": {
+      "per_seed": {
+        "42": 0.22970000000000004,
+        "43": 0.274,
+        "44": 0.3020000000000001
+      },
+      "mean": 0.2686,
+      "sd": 0.0365,
+      "range": 0.0723
+    }
+  },
+  "seed_agreement": {
+    "n_cases": 100,
+    "n_seeds": 3,
+    "unanimous": 62,
+    "unanimous_pct": 62.0,
+    "split": 38,
+    "majority_vote_acc": 59.0,
+    "split_cases_any_seed_correct": 25
+  },
+  "per_class": [
+    {
+      "class": "LATE_REPLENISHMENT",
+      "n": 13,
+      "precision": 1.0,
+      "recall": 0.7179487179487181,
+      "f1": 0.8353096179183135,
+      "f1_sd": 0.029666219365474925
+    },
+    {
+      "class": "REPLENISHMENT_FAILURE",
+      "n": 20,
+      "precision": 0.7142857142857143,
+      "recall": 1.0,
+      "f1": 0.8333333333333334,
+      "f1_sd": 1.3597399555105182e-16
+    },
+    {
+      "class": "DEMAND_SURGE_UNEXPLAINED",
+      "n": 18,
+      "precision": 0.6292989417989419,
+      "recall": 0.5555555555555556,
+      "f1": 0.5885076252723311,
+      "f1_sd": 0.05164751553278094
+    },
+    {
+      "class": "DEMAND_SURGE_PROMO",
+      "n": 15,
+      "precision": 0.4150793650793651,
+      "recall": 0.6,
+      "f1": 0.48998778998779,
+      "f1_sd": 0.02915790797427595
+    },
+    {
+      "class": "CHRONIC_UNDERSTOCK",
+      "n": 12,
+      "precision": 0.32987150149621547,
+      "recall": 0.611111111111111,
+      "f1": 0.42667960223138496,
+      "f1_sd": 0.08677288754665173
+    },
+    {
+      "class": "DEMAND_SURGE_WEATHER",
+      "n": 22,
+      "precision": 0.8888888888888888,
+      "recall": 0.0909090909090909,
+      "f1": 0.16231884057971016,
+      "f1_sd": 0.07654808505620436
+    }
+  ],
+  "depth_bands": [
+    {
+      "band": "1-2",
+      "n": 36,
+      "acc@1": 77.77777777777777,
+      "sd": 4.811252243246887
+    },
+    {
+      "band": "3-3",
+      "n": 18,
+      "acc@1": 55.555555555555564,
+      "sd": 5.555555555555557
+    },
+    {
+      "band": "4-6",
+      "n": 46,
+      "acc@1": 42.75362318840579,
+      "sd": 3.3207070253303184
+    }
+  ],
+  "per_seed_full": {
+    "42": {
+      "task_a": {
+        "n": 100,
+        "acc@1": 0.6,
+        "acc@3": 0.91,
+        "macro_f1": 0.5716526214422427,
+        "per_class": {
+          "REPLENISHMENT_FAILURE": {
+            "n": 20,
+            "precision": 0.7142857142857143,
+            "recall": 1.0,
+            "f1": 0.8333333333333333
+          },
+          "LATE_REPLENISHMENT": {
+            "n": 13,
+            "precision": 1.0,
+            "recall": 0.7692307692307693,
+            "f1": 0.8695652173913044
+          },
+          "DEMAND_SURGE_WEATHER": {
+            "n": 22,
+            "precision": 1.0,
+            "recall": 0.045454545454545456,
+            "f1": 0.08695652173913045
+          },
+          "DEMAND_SURGE_PROMO": {
+            "n": 15,
+            "precision": 0.4166666666666667,
+            "recall": 0.6666666666666666,
+            "f1": 0.5128205128205129
+          },
+          "DEMAND_SURGE_UNEXPLAINED": {
+            "n": 18,
+            "precision": 0.6111111111111112,
+            "recall": 0.6111111111111112,
+            "f1": 0.6111111111111112
+          },
+          "CHRONIC_UNDERSTOCK": {
+            "n": 12,
+            "precision": 0.42105263157894735,
+            "recall": 0.6666666666666666,
+            "f1": 0.5161290322580646
+          }
+        }
+      },
+      "task_b": {
+        "n": 64,
+        "path_precision": 0.6947916666666667,
+        "path_recall": 0.6315104166666666,
+        "path_f1": 0.6451636904761904,
+        "path_f2": 0.6338602757581328,
+        "exact_match": 0.0625,
+        "directional_accuracy": 0.71875,
+        "hop_completeness": 0.6234375000000001
+      },
+      "faithfulness": {
+        "grounding_rate": 0.993993993993994,
+        "n_invented_nodes": 2,
+        "cases_fully_grounded": 0.98
+      },
+      "abstention": {
+        "abstention_rate": 0.0,
+        "n_abstained": 0,
+        "abstention_precision": NaN,
+        "abstention_recall": NaN,
+        "n_should_abstain": 0,
+        "true_abstentions": 0,
+        "false_abstentions": 0,
+        "missed_abstentions": 0,
+        "note": "no AMBIGUOUS cases in this evaluation set, so precision is 0 by construction and recall is undefined"
+      },
+      "chain_given_label": {
+        "n": 64,
+        "n_label_correct": 31,
+        "exact_given_correct_label": 0.12903225806451613,
+        "exact_given_wrong_label": 0.0,
+        "path_f1_given_correct_label": 0.7290322580645162,
+        "n_distinct_gold_chains": 4
+      },
+      "calibration": {
+        "ece": 0.22970000000000004,
+        "ece_adaptive": 0.22969999999999996,
+        "n": 100,
+        "n_distinct_confidence": 10,
+        "n_populated_bins": 5,
+        "granularity_warning": "confidence takes only 10 distinct values; 5 of 10 equal-width bins are populated. Read ECE as indicative."
+      },
+      "floors": {
+        "A": {
+          "gold": 21.5,
+          "natural": 26.64
+        },
+        "B": {
+          "gold": 28.0,
+          "natural": 46.28
+        }
+      },
+      "efficiency": {
+        "mean_latency_s": 19.782343790531158,
+        "total_tokens": 256611,
+        "n_errors": 0
+      },
+      "depth_bands": {
+        "1-2": {
+          "n": 36,
+          "acc@1": 0.8055555555555556
+        },
+        "3-3": {
+          "n": 18,
+          "acc@1": 0.6111111111111112
+        },
+        "4-6": {
+          "n": 46,
+          "acc@1": 0.43478260869565216
+        }
+      }
+    },
+    "43": {
+      "task_a": {
+        "n": 100,
+        "acc@1": 0.57,
+        "acc@3": 0.86,
+        "macro_f1": 0.5524517733728259,
+        "per_class": {
+          "REPLENISHMENT_FAILURE": {
+            "n": 20,
+            "precision": 0.7142857142857143,
+            "recall": 1.0,
+            "f1": 0.8333333333333333
+          },
+          "LATE_REPLENISHMENT": {
+            "n": 13,
+            "precision": 1.0,
+            "recall": 0.6923076923076923,
+            "f1": 0.8181818181818181
+          },
+          "DEMAND_SURGE_WEATHER": {
+            "n": 22,
+            "precision": 0.6666666666666666,
+            "recall": 0.09090909090909091,
+            "f1": 0.16
+          },
+          "DEMAND_SURGE_PROMO": {
+            "n": 15,
+            "precision": 0.4,
+            "recall": 0.5333333333333333,
+            "f1": 0.4571428571428572
+          },
+          "DEMAND_SURGE_UNEXPLAINED": {
+            "n": 18,
+            "precision": 0.7142857142857143,
+            "recall": 0.5555555555555556,
+            "f1": 0.6250000000000001
+          },
+          "CHRONIC_UNDERSTOCK": {
+            "n": 12,
+            "precision": 0.3076923076923077,
+            "recall": 0.6666666666666666,
+            "f1": 0.42105263157894735
+          }
+        }
+      },
+      "task_b": {
+        "n": 64,
+        "path_precision": 0.6971354166666666,
+        "path_recall": 0.60546875,
+        "path_f1": 0.6327008928571428,
+        "path_f2": 0.6135384727018337,
+        "exact_match": 0.0625,
+        "directional_accuracy": 0.765625,
+        "hop_completeness": 0.5531250000000001
+      },
+      "faithfulness": {
+        "grounding_rate": 0.9968454258675079,
+        "n_invented_nodes": 1,
+        "cases_fully_grounded": 0.99
+      },
+      "abstention": {
+        "abstention_rate": 0.0,
+        "n_abstained": 0,
+        "abstention_precision": NaN,
+        "abstention_recall": NaN,
+        "n_should_abstain": 0,
+        "true_abstentions": 0,
+        "false_abstentions": 0,
+        "missed_abstentions": 0,
+        "note": "no AMBIGUOUS cases in this evaluation set, so precision is 0 by construction and recall is undefined"
+      },
+      "chain_given_label": {
+        "n": 64,
+        "n_label_correct": 28,
+        "exact_given_correct_label": 0.14285714285714285,
+        "exact_given_wrong_label": 0.0,
+        "path_f1_given_correct_label": 0.7121598639455783,
+        "n_distinct_gold_chains": 4
+      },
+      "calibration": {
+        "ece": 0.274,
+        "ece_adaptive": 0.2740000000000001,
+        "n": 100,
+        "n_distinct_confidence": 7,
+        "n_populated_bins": 5,
+        "granularity_warning": "confidence takes only 7 distinct values; 5 of 10 equal-width bins are populated. Read ECE as indicative."
+      },
+      "floors": {
+        "A": {
+          "gold": 21.5,
+          "natural": 26.64
+        },
+        "B": {
+          "gold": 28.0,
+          "natural": 46.28
+        }
+      },
+      "efficiency": {
+        "mean_latency_s": 19.632414710521697,
+        "total_tokens": 259051,
+        "n_errors": 0
+      },
+      "depth_bands": {
+        "1-2": {
+          "n": 36,
+          "acc@1": 0.8055555555555556
+        },
+        "3-3": {
+          "n": 18,
+          "acc@1": 0.5555555555555556
+        },
+        "4-6": {
+          "n": 46,
+          "acc@1": 0.391304347826087
+        }
+      }
+    },
+    "44": {
+      "task_a": {
+        "n": 100,
+        "acc@1": 0.56,
+        "acc@3": 0.89,
+        "macro_f1": 0.5439640098463628,
+        "per_class": {
+          "REPLENISHMENT_FAILURE": {
+            "n": 20,
+            "precision": 0.7142857142857143,
+            "recall": 1.0,
+            "f1": 0.8333333333333333
+          },
+          "LATE_REPLENISHMENT": {
+            "n": 13,
+            "precision": 1.0,
+            "recall": 0.6923076923076923,
+            "f1": 0.8181818181818181
+          },
+          "DEMAND_SURGE_WEATHER": {
+            "n": 22,
+            "precision": 1.0,
+            "recall": 0.13636363636363635,
+            "f1": 0.24000000000000002
+          },
+          "DEMAND_SURGE_PROMO": {
+            "n": 15,
+            "precision": 0.42857142857142855,
+            "recall": 0.6,
+            "f1": 0.5
+          },
+          "DEMAND_SURGE_UNEXPLAINED": {
+            "n": 18,
+            "precision": 0.5625,
+            "recall": 0.5,
+            "f1": 0.5294117647058824
+          },
+          "CHRONIC_UNDERSTOCK": {
+            "n": 12,
+            "precision": 0.2608695652173913,
+            "recall": 0.5,
+            "f1": 0.3428571428571428
+          }
+        }
+      },
+      "task_b": {
+        "n": 64,
+        "path_precision": 0.66875,
+        "path_recall": 0.5963541666666667,
+        "path_f1": 0.6192708333333333,
+        "path_f2": 0.6031499839519141,
+        "exact_match": 0.09375,
+        "directional_accuracy": 0.640625,
+        "hop_completeness": 0.5453125000000001
+      },
+      "faithfulness": {
+        "grounding_rate": 1.0,
+        "n_invented_nodes": 0,
+        "cases_fully_grounded": 1.0
+      },
+      "abstention": {
+        "abstention_rate": 0.0,
+        "n_abstained": 0,
+        "abstention_precision": NaN,
+        "abstention_recall": NaN,
+        "n_should_abstain": 0,
+        "true_abstentions": 0,
+        "false_abstentions": 0,
+        "missed_abstentions": 0,
+        "note": "no AMBIGUOUS cases in this evaluation set, so precision is 0 by construction and recall is undefined"
+      },
+      "chain_given_label": {
+        "n": 64,
+        "n_label_correct": 30,
+        "exact_given_correct_label": 0.2,
+        "exact_given_wrong_label": 0.0,
+        "path_f1_given_correct_label": 0.7034126984126984,
+        "n_distinct_gold_chains": 4
+      },
+      "calibration": {
+        "ece": 0.3020000000000001,
+        "ece_adaptive": 0.2760000000000001,
+        "n": 100,
+        "n_distinct_confidence": 7,
+        "n_populated_bins": 5,
+        "granularity_warning": "confidence takes only 7 distinct values; 5 of 10 equal-width bins are populated. Read ECE as indicative."
+      },
+      "floors": {
+        "A": {
+          "gold": 21.5,
+          "natural": 26.64
+        },
+        "B": {
+          "gold": 28.0,
+          "natural": 46.28
+        }
+      },
+      "efficiency": {
+        "mean_latency_s": 31.99409297466278,
+        "total_tokens": 262649,
+        "n_errors": 0
+      },
+      "depth_bands": {
+        "1-2": {
+          "n": 36,
+          "acc@1": 0.7222222222222222
+        },
+        "3-3": {
+          "n": 18,
+          "acc@1": 0.5
+        },
+        "4-6": {
+          "n": 46,
+          "acc@1": 0.45652173913043476
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,109 @@
+{
+  "meta": {
+    "exp_id": "exp_00",
+    "seed": 42,
+    "git_commit": "nogit",
+    "config_hash": "86a2215767d4",
+    "model_version": "none",
+    "prompt_version": "none",
+    "run_started": "2026-09-25T11:07:01.515137+00:00"
+  },
+  "metrics": {
+    "task_a": {
+      "n": 200,
+      "acc@1": 0.215,
+      "acc@3": 0.515,
+      "macro_f1": 0.05898491083676269,
+      "per_class": {
+        "REPLENISHMENT_FAILURE": {
+          "n": 43,
+          "precision": 0.215,
+          "recall": 1.0,
+          "f1": 0.35390946502057613
+        },
+        "LATE_REPLENISHMENT": {
+          "n": 27,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "DEMAND_SURGE_WEATHER": {
+          "n": 35,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "DEMAND_SURGE_PROMO": {
+          "n": 35,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "DEMAND_SURGE_UNEXPLAINED": {
+          "n": 35,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "CHRONIC_UNDERSTOCK": {
+          "n": 25,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        }
+      }
+    },
+    "task_b": {
+      "n": 125,
+      "path_precision": 0.38666666666666666,
+      "path_recall": 0.28666666666666674,
+      "path_f1": 0.3244444444444445,
+      "path_f2": 0.2999610136452242,
+      "exact_match": 0.0,
+      "directional_accuracy": 0.0,
+      "hop_completeness": 0.064
+    },
+    "faithfulness": {
+      "grounding_rate": 1.0,
+      "n_invented_nodes": 0,
+      "cases_fully_grounded": 1.0
+    },
+    "abstention": {
+      "abstention_rate": 0.0,
+      "n_abstained": 0
+    },
+    "calibration": {
+      "ece": 0.05098670066496677,
+      "n": 200
+    },
+    "floors": {
+      "A": {
+        "gold": 21.5,
+        "natural": 26.64
+      },
+      "B": {
+        "gold": 28.0,
+        "natural": 46.28
+      }
+    },
+    "efficiency": {
+      "mean_latency_s": 4.833936691284179e-06,
+      "total_tokens": 0,
+      "n_errors": 0
+    },
+    "depth_bands": {
+      "1-2": {
+        "n": 75,
+        "acc@1": 0.3333333333333333
+      },
+      "3-3": {
+        "n": 35,
+        "acc@1": 0.0
+      },
+      "4-6": {
+        "n": 90,
+        "acc@1": 0.2
+      }
+    }
+  }
+}

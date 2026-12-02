@@ -1,0 +1,131 @@
+{
+  "meta": {
+    "exp_id": "abl_02",
+    "seed": 44,
+    "config_hash": "9cf9cd75fd9f",
+    "n_errors": 0,
+    "complete": true
+  },
+  "n_cases": 100,
+  "metrics": {
+    "task_a": {
+      "n": 100,
+      "acc@1": 0.71,
+      "acc@3": 0.91,
+      "macro_f1": 0.7218540618540619,
+      "per_class": {
+        "REPLENISHMENT_FAILURE": {
+          "n": 20,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "LATE_REPLENISHMENT": {
+          "n": 13,
+          "precision": 1.0,
+          "recall": 0.9230769230769231,
+          "f1": 0.9600000000000001
+        },
+        "DEMAND_SURGE_WEATHER": {
+          "n": 22,
+          "precision": 0.6666666666666666,
+          "recall": 0.45454545454545453,
+          "f1": 0.5405405405405405
+        },
+        "DEMAND_SURGE_PROMO": {
+          "n": 15,
+          "precision": 0.8333333333333334,
+          "recall": 1.0,
+          "f1": 0.9090909090909091
+        },
+        "DEMAND_SURGE_UNEXPLAINED": {
+          "n": 18,
+          "precision": 0.5263157894736842,
+          "recall": 0.5555555555555556,
+          "f1": 0.5405405405405405
+        },
+        "CHRONIC_UNDERSTOCK": {
+          "n": 12,
+          "precision": 0.4444444444444444,
+          "recall": 0.3333333333333333,
+          "f1": 0.380952380952381
+        }
+      }
+    },
+    "task_b": {
+      "n": 64,
+      "path_precision": 0.8958333333333333,
+      "path_recall": 0.6979166666666667,
+      "path_f1": 0.7780257936507936,
+      "path_f2": 0.726838798384851,
+      "exact_match": 0.1875,
+      "directional_accuracy": 0.796875,
+      "hop_completeness": 0.6515625
+    },
+    "faithfulness": {
+      "grounding_rate": 1.0,
+      "n_invented_nodes": 0,
+      "cases_fully_grounded": 1.0
+    },
+    "abstention": {
+      "abstention_rate": 0.07,
+      "n_abstained": 7,
+      "abstention_precision": 0.0,
+      "abstention_recall": NaN,
+      "n_should_abstain": 0,
+      "true_abstentions": 0,
+      "false_abstentions": 7,
+      "missed_abstentions": 0,
+      "note": "no AMBIGUOUS cases in this evaluation set, so precision is 0 by construction and recall is undefined"
+    },
+    "chain_given_label": {
+      "n": 64,
+      "n_label_correct": 44,
+      "exact_given_correct_label": 0.18181818181818182,
+      "exact_given_wrong_label": 0.2,
+      "path_f1_given_correct_label": 0.7829725829725828,
+      "n_distinct_gold_chains": 4
+    },
+    "calibration": {
+      "ece": 0.12290322580645162,
+      "ece_adaptive": 0.12290322580645163,
+      "n": 93,
+      "n_distinct_confidence": 6,
+      "n_populated_bins": 3,
+      "granularity_warning": "confidence takes only 6 distinct values; 3 of 10 equal-width bins are populated. Read ECE as indicative."
+    },
+    "floors": {
+      "A": {
+        "gold": 21.5,
+        "natural": 26.64
+      },
+      "B": {
+        "gold": 28.0,
+        "natural": 46.28
+      }
+    },
+    "efficiency": {
+      "mean_latency_s": 36.69078869581222,
+      "total_tokens": 269095,
+      "n_errors": 0
+    },
+    "depth_bands": {
+      "1-2": {
+        "n": 36,
+        "acc@1": 0.75
+      },
+      "3-3": {
+        "n": 18,
+        "acc@1": 0.5555555555555556
+      },
+      "4-6": {
+        "n": 46,
+        "acc@1": 0.7391304347826086
+      }
+    },
+    "near_tie": {
+      "n": 15,
+      "acc@1": 0.8
+    }
+  }
+}

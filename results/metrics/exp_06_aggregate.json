@@ -1,0 +1,555 @@
+{
+  "exp_id": "exp_06",
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "n_cases": 100,
+  "headline": {
+    "acc@1": {
+      "per_seed": {
+        "42": 81.0,
+        "43": 77.0,
+        "44": 79.0
+      },
+      "mean": 79.0,
+      "sd": 2.0,
+      "range": 4.0
+    },
+    "acc@3": {
+      "per_seed": {
+        "42": 93.0,
+        "43": 93.0,
+        "44": 93.0
+      },
+      "mean": 93.0,
+      "sd": 0.0,
+      "range": 0.0
+    },
+    "macro F1": {
+      "per_seed": {
+        "42": 0.810337710401765,
+        "43": 0.7755383290267011,
+        "44": 0.7926191447611277
+      },
+      "mean": 0.7928,
+      "sd": 0.0174,
+      "range": 0.0348
+    },
+    "path F1": {
+      "per_seed": {
+        "42": 0.8216765873015872,
+        "43": 0.8184275793650793,
+        "44": 0.817423115079365
+      },
+      "mean": 0.8192,
+      "sd": 0.0022,
+      "range": 0.0043
+    },
+    "exact match": {
+      "per_seed": {
+        "42": 42.1875,
+        "43": 39.0625,
+        "44": 39.0625
+      },
+      "mean": 40.1042,
+      "sd": 1.8042,
+      "range": 3.125
+    },
+    "directional": {
+      "per_seed": {
+        "42": 0.875,
+        "43": 0.921875,
+        "44": 0.90625
+      },
+      "mean": 0.901,
+      "sd": 0.0239,
+      "range": 0.0469
+    },
+    "hop completeness": {
+      "per_seed": {
+        "42": 0.7265625,
+        "43": 0.7328125,
+        "44": 0.7171875
+      },
+      "mean": 0.7255,
+      "sd": 0.0079,
+      "range": 0.0156
+    },
+    "grounding rate": {
+      "per_seed": {
+        "42": 1.0,
+        "43": 1.0,
+        "44": 1.0
+      },
+      "mean": 1.0,
+      "sd": 0.0,
+      "range": 0.0
+    },
+    "invented nodes": {
+      "per_seed": {
+        "42": 0,
+        "43": 0,
+        "44": 0
+      },
+      "mean": 0.0,
+      "sd": 0.0,
+      "range": 0
+    },
+    "ECE": {
+      "per_seed": {
+        "42": 0.012795698924731248,
+        "43": 0.04258064516129032,
+        "44": 0.028387096774193522
+      },
+      "mean": 0.0279,
+      "sd": 0.0149,
+      "range": 0.0298
+    }
+  },
+  "seed_agreement": {
+    "n_cases": 93,
+    "n_seeds": 3,
+    "unanimous": 77,
+    "unanimous_pct": 82.8,
+    "split": 16,
+    "majority_vote_acc": 84.95,
+    "split_cases_any_seed_correct": 16
+  },
+  "per_class": [
+    {
+      "class": "LATE_REPLENISHMENT",
+      "n": 13,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "f1_sd": 0.0
+    },
+    {
+      "class": "REPLENISHMENT_FAILURE",
+      "n": 20,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "f1_sd": 0.0
+    },
+    {
+      "class": "DEMAND_SURGE_PROMO",
+      "n": 15,
+      "precision": 0.7353801169590644,
+      "recall": 0.9777777777777779,
+      "f1": 0.8390911920323685,
+      "f1_sd": 0.05457461094604108
+    },
+    {
+      "class": "DEMAND_SURGE_WEATHER",
+      "n": 22,
+      "precision": 0.7529330572808833,
+      "recall": 0.7424242424242425,
+      "f1": 0.7472868217054264,
+      "f1_sd": 0.0512332143933591
+    },
+    {
+      "class": "DEMAND_SURGE_UNEXPLAINED",
+      "n": 18,
+      "precision": 0.9444444444444443,
+      "recall": 0.6111111111111112,
+      "f1": 0.7417624521072798,
+      "f1_sd": 0.014599661979507786
+    },
+    {
+      "class": "CHRONIC_UNDERSTOCK",
+      "n": 12,
+      "precision": 0.6031746031746031,
+      "recall": 0.3333333333333333,
+      "f1": 0.42884990253411304,
+      "f1_sd": 0.013505269454728054
+    }
+  ],
+  "depth_bands": [
+    {
+      "band": "1-2",
+      "n": 36,
+      "acc@1": 77.77777777777779,
+      "sd": 0.0
+    },
+    {
+      "band": "3-3",
+      "n": 18,
+      "acc@1": 61.111111111111114,
+      "sd": 0.0
+    },
+    {
+      "band": "4-6",
+      "n": 46,
+      "acc@1": 86.95652173913044,
+      "sd": 4.347826086956523
+    }
+  ],
+  "per_seed_full": {
+    "42": {
+      "task_a": {
+        "n": 100,
+        "acc@1": 0.81,
+        "acc@3": 0.93,
+        "macro_f1": 0.810337710401765,
+        "per_class": {
+          "REPLENISHMENT_FAILURE": {
+            "n": 20,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "LATE_REPLENISHMENT": {
+            "n": 13,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "DEMAND_SURGE_WEATHER": {
+            "n": 22,
+            "precision": 0.782608695652174,
+            "recall": 0.8181818181818182,
+            "f1": 0.8
+          },
+          "DEMAND_SURGE_PROMO": {
+            "n": 15,
+            "precision": 0.7894736842105263,
+            "recall": 1.0,
+            "f1": 0.8823529411764706
+          },
+          "DEMAND_SURGE_UNEXPLAINED": {
+            "n": 18,
+            "precision": 1.0,
+            "recall": 0.6111111111111112,
+            "f1": 0.7586206896551725
+          },
+          "CHRONIC_UNDERSTOCK": {
+            "n": 12,
+            "precision": 0.5714285714285714,
+            "recall": 0.3333333333333333,
+            "f1": 0.4210526315789474
+          }
+        }
+      },
+      "task_b": {
+        "n": 64,
+        "path_precision": 0.8736979166666667,
+        "path_recall": 0.79296875,
+        "path_f1": 0.8216765873015872,
+        "path_f2": 0.8023675181878307,
+        "exact_match": 0.421875,
+        "directional_accuracy": 0.875,
+        "hop_completeness": 0.7265625
+      },
+      "faithfulness": {
+        "grounding_rate": 1.0,
+        "n_invented_nodes": 0,
+        "cases_fully_grounded": 1.0
+      },
+      "abstention": {
+        "abstention_rate": 0.07,
+        "n_abstained": 7,
+        "abstention_precision": 0.0,
+        "abstention_recall": NaN,
+        "n_should_abstain": 0,
+        "true_abstentions": 0,
+        "false_abstentions": 7,
+        "missed_abstentions": 0,
+        "note": "no AMBIGUOUS cases in this evaluation set, so precision is 0 by construction and recall is undefined"
+      },
+      "chain_given_label": {
+        "n": 64,
+        "n_label_correct": 53,
+        "exact_given_correct_label": 0.49056603773584906,
+        "exact_given_wrong_label": 0.09090909090909091,
+        "path_f1_given_correct_label": 0.8517819706498949,
+        "n_distinct_gold_chains": 4
+      },
+      "calibration": {
+        "ece": 0.012795698924731248,
+        "ece_adaptive": 0.00999999999999999,
+        "n": 93,
+        "n_distinct_confidence": 7,
+        "n_populated_bins": 4,
+        "granularity_warning": "confidence takes only 7 distinct values; 4 of 10 equal-width bins are populated. Read ECE as indicative."
+      },
+      "floors": {
+        "A": {
+          "gold": 21.5,
+          "natural": 26.64
+        },
+        "B": {
+          "gold": 28.0,
+          "natural": 46.28
+        }
+      },
+      "efficiency": {
+        "mean_latency_s": 21.466645591259002,
+        "total_tokens": 270139,
+        "n_errors": 0
+      },
+      "depth_bands": {
+        "1-2": {
+          "n": 36,
+          "acc@1": 0.7777777777777778
+        },
+        "3-3": {
+          "n": 18,
+          "acc@1": 0.6111111111111112
+        },
+        "4-6": {
+          "n": 46,
+          "acc@1": 0.9130434782608695
+        }
+      },
+      "near_tie": {
+        "n": 40,
+        "acc@1": 0.825
+      }
+    },
+    "43": {
+      "task_a": {
+        "n": 100,
+        "acc@1": 0.77,
+        "acc@3": 0.93,
+        "macro_f1": 0.7755383290267011,
+        "per_class": {
+          "REPLENISHMENT_FAILURE": {
+            "n": 20,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "LATE_REPLENISHMENT": {
+            "n": 13,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "DEMAND_SURGE_WEATHER": {
+            "n": 22,
+            "precision": 0.7142857142857143,
+            "recall": 0.6818181818181818,
+            "f1": 0.6976744186046512
+          },
+          "DEMAND_SURGE_PROMO": {
+            "n": 15,
+            "precision": 0.6666666666666666,
+            "recall": 0.9333333333333333,
+            "f1": 0.7777777777777778
+          },
+          "DEMAND_SURGE_UNEXPLAINED": {
+            "n": 18,
+            "precision": 0.9166666666666666,
+            "recall": 0.6111111111111112,
+            "f1": 0.7333333333333334
+          },
+          "CHRONIC_UNDERSTOCK": {
+            "n": 12,
+            "precision": 0.6666666666666666,
+            "recall": 0.3333333333333333,
+            "f1": 0.4444444444444444
+          }
+        }
+      },
+      "task_b": {
+        "n": 64,
+        "path_precision": 0.8658854166666667,
+        "path_recall": 0.7916666666666667,
+        "path_f1": 0.8184275793650793,
+        "path_f2": 0.8004464829608744,
+        "exact_match": 0.390625,
+        "directional_accuracy": 0.921875,
+        "hop_completeness": 0.7328125
+      },
+      "faithfulness": {
+        "grounding_rate": 1.0,
+        "n_invented_nodes": 0,
+        "cases_fully_grounded": 1.0
+      },
+      "abstention": {
+        "abstention_rate": 0.07,
+        "n_abstained": 7,
+        "abstention_precision": 0.0,
+        "abstention_recall": NaN,
+        "n_should_abstain": 0,
+        "true_abstentions": 0,
+        "false_abstentions": 7,
+        "missed_abstentions": 0,
+        "note": "no AMBIGUOUS cases in this evaluation set, so precision is 0 by construction and recall is undefined"
+      },
+      "chain_given_label": {
+        "n": 64,
+        "n_label_correct": 49,
+        "exact_given_correct_label": 0.46938775510204084,
+        "exact_given_wrong_label": 0.13333333333333333,
+        "path_f1_given_correct_label": 0.847246517654681,
+        "n_distinct_gold_chains": 4
+      },
+      "calibration": {
+        "ece": 0.04258064516129032,
+        "ece_adaptive": 0.05763440860215063,
+        "n": 93,
+        "n_distinct_confidence": 9,
+        "n_populated_bins": 4,
+        "granularity_warning": "confidence takes only 9 distinct values; 4 of 10 equal-width bins are populated. Read ECE as indicative."
+      },
+      "floors": {
+        "A": {
+          "gold": 21.5,
+          "natural": 26.64
+        },
+        "B": {
+          "gold": 28.0,
+          "natural": 46.28
+        }
+      },
+      "efficiency": {
+        "mean_latency_s": 26.44612012386322,
+        "total_tokens": 269162,
+        "n_errors": 0
+      },
+      "depth_bands": {
+        "1-2": {
+          "n": 36,
+          "acc@1": 0.7777777777777778
+        },
+        "3-3": {
+          "n": 18,
+          "acc@1": 0.6111111111111112
+        },
+        "4-6": {
+          "n": 46,
+          "acc@1": 0.8260869565217391
+        }
+      },
+      "near_tie": {
+        "n": 40,
+        "acc@1": 0.725
+      }
+    },
+    "44": {
+      "task_a": {
+        "n": 100,
+        "acc@1": 0.79,
+        "acc@3": 0.93,
+        "macro_f1": 0.7926191447611277,
+        "per_class": {
+          "REPLENISHMENT_FAILURE": {
+            "n": 20,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "LATE_REPLENISHMENT": {
+            "n": 13,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "DEMAND_SURGE_WEATHER": {
+            "n": 22,
+            "precision": 0.7619047619047619,
+            "recall": 0.7272727272727273,
+            "f1": 0.7441860465116279
+          },
+          "DEMAND_SURGE_PROMO": {
+            "n": 15,
+            "precision": 0.75,
+            "recall": 1.0,
+            "f1": 0.8571428571428571
+          },
+          "DEMAND_SURGE_UNEXPLAINED": {
+            "n": 18,
+            "precision": 0.9166666666666666,
+            "recall": 0.6111111111111112,
+            "f1": 0.7333333333333334
+          },
+          "CHRONIC_UNDERSTOCK": {
+            "n": 12,
+            "precision": 0.5714285714285714,
+            "recall": 0.3333333333333333,
+            "f1": 0.4210526315789474
+          }
+        }
+      },
+      "task_b": {
+        "n": 64,
+        "path_precision": 0.8671875,
+        "path_recall": 0.7890625,
+        "path_f1": 0.817423115079365,
+        "path_f2": 0.7984199322089947,
+        "exact_match": 0.390625,
+        "directional_accuracy": 0.90625,
+        "hop_completeness": 0.7171875
+      },
+      "faithfulness": {
+        "grounding_rate": 1.0,
+        "n_invented_nodes": 0,
+        "cases_fully_grounded": 1.0
+      },
+      "abstention": {
+        "abstention_rate": 0.07,
+        "n_abstained": 7,
+        "abstention_precision": 0.0,
+        "abstention_recall": NaN,
+        "n_should_abstain": 0,
+        "true_abstentions": 0,
+        "false_abstentions": 7,
+        "missed_abstentions": 0,
+        "note": "no AMBIGUOUS cases in this evaluation set, so precision is 0 by construction and recall is undefined"
+      },
+      "chain_given_label": {
+        "n": 64,
+        "n_label_correct": 51,
+        "exact_given_correct_label": 0.47058823529411764,
+        "exact_given_wrong_label": 0.07692307692307693,
+        "path_f1_given_correct_label": 0.8504357298474945,
+        "n_distinct_gold_chains": 4
+      },
+      "calibration": {
+        "ece": 0.028387096774193522,
+        "ece_adaptive": 0.07182795698924742,
+        "n": 93,
+        "n_distinct_confidence": 11,
+        "n_populated_bins": 3,
+        "granularity_warning": ""
+      },
+      "floors": {
+        "A": {
+          "gold": 21.5,
+          "natural": 26.64
+        },
+        "B": {
+          "gold": 28.0,
+          "natural": 46.28
+        }
+      },
+      "efficiency": {
+        "mean_latency_s": 26.731230750083924,
+        "total_tokens": 268980,
+        "n_errors": 0
+      },
+      "depth_bands": {
+        "1-2": {
+          "n": 36,
+          "acc@1": 0.7777777777777778
+        },
+        "3-3": {
+          "n": 18,
+          "acc@1": 0.6111111111111112
+        },
+        "4-6": {
+          "n": 46,
+          "acc@1": 0.8695652173913043
+        }
+      },
+      "near_tie": {
+        "n": 40,
+        "acc@1": 0.775
+      }
+    }
+  }
+}

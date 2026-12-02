@@ -1,0 +1,282 @@
+{
+  "CONFIRMATORY": [
+    {
+      "a": "exp_00",
+      "b": "exp_01",
+      "mean_delta": 37.666666666666664,
+      "p_per_seed": [
+        1.8189894035458565e-12,
+        1.4551915228366852e-11,
+        2.9103830456733704e-11
+      ],
+      "p_worst": 2.9103830456733704e-11,
+      "p_median": 1.4551915228366852e-11,
+      "p_fisher": 2.2987799082879898e-30,
+      "median_discordant": 37,
+      "question": "does a language model beat the floor",
+      "adjusted": {
+        "p_worst": 1.4551915228366852e-10,
+        "p_median": 7.275957614183426e-11,
+        "p_fisher": 1.149389954143995e-29
+      },
+      "significant": true,
+      "disputed": false,
+      "n_schemes_significant": 3
+    },
+    {
+      "a": "exp_01",
+      "b": "exp_02",
+      "mean_delta": 18.000000000000004,
+      "p_per_seed": [
+        0.013852965261321515,
+        0.0008779102936387062,
+        0.00432400493446039
+      ],
+      "p_worst": 0.013852965261321515,
+      "p_median": 0.00432400493446039,
+      "p_fisher": 8.320481860703616e-06,
+      "median_discordant": 38,
+      "question": "does retrieval beat unstructured reasoning",
+      "adjusted": {
+        "p_worst": 0.041558895783964545,
+        "p_median": 0.012972014803381171,
+        "p_fisher": 2.4961445582110848e-05
+      },
+      "significant": true,
+      "disputed": false,
+      "n_schemes_significant": 3
+    },
+    {
+      "a": "exp_02",
+      "b": "exp_06",
+      "mean_delta": 3.333333333333336,
+      "p_per_seed": [
+        0.42435622215270996,
+        1.0,
+        0.5846647117286922
+      ],
+      "p_worst": 1.0,
+      "p_median": 0.5846647117286922,
+      "p_fisher": 0.8349702570647612,
+      "median_discordant": 27,
+      "question": "does causal structure beat similarity retrieval",
+      "adjusted": {
+        "p_worst": 1.0,
+        "p_median": 0.5846647117286922,
+        "p_fisher": 0.8349702570647612
+      },
+      "significant": false,
+      "disputed": false,
+      "n_schemes_significant": 0
+    },
+    {
+      "a": "exp_05",
+      "b": "exp_06",
+      "mean_delta": 14.000000000000002,
+      "p_per_seed": [
+        0.0004024505615234375,
+        0.007537841796875,
+        0.0025768280029296875
+      ],
+      "p_worst": 0.007537841796875,
+      "p_median": 0.0025768280029296875,
+      "p_fisher": 1.515690596308414e-06,
+      "median_discordant": 20,
+      "question": "does generative selection beat max-weight traversal",
+      "adjusted": {
+        "p_worst": 0.0301513671875,
+        "p_median": 0.01030731201171875,
+        "p_fisher": 6.062762385233656e-06
+      },
+      "significant": true,
+      "disputed": false,
+      "n_schemes_significant": 3
+    },
+    {
+      "a": "exp_03",
+      "b": "exp_06",
+      "mean_delta": -12.0,
+      "p_per_seed": [
+        0.0308837890625,
+        0.009355306625366211,
+        0.01690053939819336
+      ],
+      "p_worst": 0.0308837890625,
+      "p_median": 0.01690053939819336,
+      "p_fisher": 0.0004297702810469375,
+      "median_discordant": 22,
+      "question": "does the framework beat the statistical baseline",
+      "adjusted": {
+        "p_worst": 0.061767578125,
+        "p_median": 0.03380107879638672,
+        "p_fisher": 0.000859540562093875
+      },
+      "significant": false,
+      "disputed": true,
+      "n_schemes_significant": 2
+    }
+  ],
+  "EXPLORATORY": [
+    {
+      "a": "exp_06",
+      "b": "abl_01",
+      "mean_delta": -40.333333333333336,
+      "p_per_seed": [
+        3.2565301566478407e-09,
+        1.2115257419509362e-07,
+        4.461782054931973e-10
+      ],
+      "p_worst": 1.2115257419509362e-07,
+      "p_median": 3.2565301566478407e-09,
+      "p_fisher": 2.961679245994172e-22,
+      "median_discordant": 51,
+      "question": "max_hops = 1",
+      "adjusted": {
+        "p_worst": 1.2115257419509362e-07,
+        "p_median": 3.2565301566478407e-09,
+        "p_fisher": 2.961679245994172e-22
+      },
+      "significant": true,
+      "disputed": false,
+      "n_schemes_significant": 3
+    },
+    {
+      "a": "exp_06",
+      "b": "abl_02",
+      "mean_delta": -6.666666666666672,
+      "p_per_seed": [
+        0.210113525390625,
+        0.109375,
+        0.057373046875
+      ],
+      "p_worst": 0.210113525390625,
+      "p_median": 0.109375,
+      "p_fisher": 0.039051414099813136,
+      "median_discordant": 14,
+      "question": "max_hops = 2",
+      "adjusted": {
+        "p_worst": 0.210113525390625,
+        "p_median": 0.109375,
+        "p_fisher": 0.039051414099813136
+      },
+      "significant": false,
+      "disputed": true,
+      "n_schemes_significant": 1
+    },
+    {
+      "a": "exp_06",
+      "b": "abl_03",
+      "mean_delta": -2.3333333333333353,
+      "p_per_seed": [
+        0.7265625,
+        0.3876953125,
+        1.0
+      ],
+      "p_worst": 1.0,
+      "p_median": 0.7265625,
+      "p_fisher": 0.86465090604329,
+      "median_discordant": 11,
+      "question": "max_hops = 3",
+      "adjusted": {
+        "p_worst": 1.0,
+        "p_median": 0.7265625,
+        "p_fisher": 0.86465090604329
+      },
+      "significant": false,
+      "disputed": false,
+      "n_schemes_significant": 0
+    },
+    {
+      "a": "exp_06",
+      "b": "abl_06",
+      "mean_delta": 0.0,
+      "p_per_seed": [
+        1.0,
+        0.79052734375,
+        1.0
+      ],
+      "p_worst": 1.0,
+      "p_median": 1.0,
+      "p_fisher": 0.9981834352894431,
+      "median_discordant": 11,
+      "question": "uniform edge weights",
+      "adjusted": {
+        "p_worst": 1.0,
+        "p_median": 1.0,
+        "p_fisher": 0.9981834352894431
+      },
+      "significant": false,
+      "disputed": false,
+      "n_schemes_significant": 0
+    },
+    {
+      "a": "exp_06",
+      "b": "abl_07",
+      "mean_delta": 3.666666666666662,
+      "p_per_seed": [
+        0.266845703125,
+        0.359283447265625,
+        1.0
+      ],
+      "p_worst": 1.0,
+      "p_median": 0.359283447265625,
+      "p_fisher": 0.5842135659184642,
+      "median_discordant": 19,
+      "question": "abstention disabled",
+      "adjusted": {
+        "p_worst": 1.0,
+        "p_median": 0.359283447265625,
+        "p_fisher": 0.5842135659184642
+      },
+      "significant": false,
+      "disputed": false,
+      "n_schemes_significant": 0
+    },
+    {
+      "a": "exp_01",
+      "b": "exp_06",
+      "mean_delta": 21.33333333333334,
+      "p_per_seed": [
+        0.0014504910141113214,
+        0.0011932429624721408,
+        0.000430857042374555
+      ],
+      "p_worst": 0.0014504910141113214,
+      "p_median": 0.0011932429624721408,
+      "p_fisher": 1.8111120819485056e-07,
+      "median_discordant": 41,
+      "question": "framework vs unstructured (not a registered step)",
+      "adjusted": {
+        "p_worst": 0.0014504910141113214,
+        "p_median": 0.0011932429624721408,
+        "p_fisher": 1.8111120819485056e-07
+      },
+      "significant": true,
+      "disputed": false,
+      "n_schemes_significant": 3
+    },
+    {
+      "a": "exp_02",
+      "b": "exp_03",
+      "mean_delta": 15.333333333333336,
+      "p_per_seed": [
+        0.002599477767944336,
+        0.002599477767944336,
+        0.0008554458618164062
+      ],
+      "p_worst": 0.002599477767944336,
+      "p_median": 0.002599477767944336,
+      "p_fisher": 1.155381638757121e-06,
+      "median_discordant": 23,
+      "question": "statistics vs retrieval (not a registered step)",
+      "adjusted": {
+        "p_worst": 0.002599477767944336,
+        "p_median": 0.002599477767944336,
+        "p_fisher": 1.155381638757121e-06
+      },
+      "significant": true,
+      "disputed": false,
+      "n_schemes_significant": 3
+    }
+  ]
+}
